@@ -1,6 +1,6 @@
 // Ctrl+K : aller n'importe où dans le site, y compris à un film ou à une commune
 
-import { INDEX, PROJETS } from "./contenus.js";
+import { PROJETS } from "./contenus.js";
 import { allerVers } from "./defiler.js";
 import { simplifier } from "./donnees.js";
 import { langue } from "./textes.js";
@@ -21,14 +21,16 @@ export function demarrerPalette({ communes, films, actions }) {
     const i = langue === "en" ? 1 : 0;
     const genre = [["Section", "Projet", "Code", "Action", "Commune", "Film"], ["Section", "Project", "Code", "Action", "Town", "Film"]][i];
     return [
-      ...PROJETS.map((p) => ({ nom: p.nom, genre: genre[1], faire: aller(p.ancre) })),
-      ...INDEX.filter((p) => p.ancre).map((p) => ({ nom: p.titre[i], genre: genre[1], faire: aller(p.ancre) })),
+      ...PROJETS.filter((p) => p.ancre).map((p) => ({ nom: p.nom[i], genre: genre[1], faire: aller(p.ancre) })),
+      { nom: ["Compétences", "Skills"][i], genre: genre[0], faire: aller("competences") },
       { nom: ["Parcours", "Background"][i], genre: genre[0], faire: aller("parcours") },
+      { nom: ["Langues", "Languages"][i], genre: genre[0], faire: aller("langues") },
+      { nom: ["Rythme d'alternance", "Apprenticeship schedule"][i], genre: genre[0], faire: aller("rythme") },
       { nom: "Contact", genre: genre[0], faire: aller("contact") },
       { nom: ["Copier mon adresse mail", "Copy my email address"][i], genre: genre[3], faire: actions.copierAdresse },
       { nom: ["Read this site in English", "Lire ce site en français"][i], genre: genre[3], faire: actions.langue },
       { nom: ["L'essentiel en 30 secondes", "The essentials in 30 seconds"][i], genre: genre[3], faire: actions.bref },
-      ...PROJETS.map((p) => ({ nom: p.depot, genre: genre[2], faire: () => { location.href = `https://github.com/HaniSlimani/${p.depot}`; } })),
+      ...PROJETS.filter((p) => p.depot).map((p) => ({ nom: p.depot, genre: genre[2], faire: () => { location.href = `https://github.com/HaniSlimani/${p.depot}`; } })),
     ].map((c) => ({ ...c, genres: genre }));
   };
 

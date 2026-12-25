@@ -2,10 +2,13 @@
 // Chaque bloc marqué data-pose dans le HTML correspond à une place de caméra.
 
 import { FABRIQUES } from "./atelier.js";
+import { FLEURS } from "./branches.js";
+import { hauteur, IMMEUBLE, SEMAINES } from "./calendrier.js";
 import { CARTE, dessinerSignes } from "./carte_bancaire.js";
 import { borne, douce, melange, melange3, perspective, projeter, regarder, tourner } from "./maths.js";
 import { creerMoteur, N } from "./moteur.js";
 import { CIEL, TERRE, TITRE, composer, lettres, sceneMot, sceneNom } from "./scenes.js";
+import { PAROLE, VUE_IMMEUBLE } from "./scenes_parcours.js";
 
 const CHAMP = 0.66;
 
@@ -19,13 +22,16 @@ const CIELS = {
   pre: { zenith: [0.0010, 0.0028, 0.0052], horizon: [0.010, 0.030, 0.036], lueur: [0.55, 0.85, 0.80], abysse: [0.0008, 0.0030, 0.0026], nuee: [0.004, 0.010, 0.012], astre: [0.45, 0.02, 0.35, 0.10], mer: 1 },
   cle: { zenith: [0.0008, 0.0022, 0.0030], horizon: [0.003, 0.014, 0.016], lueur: [0.1, 0.8, 0.6], abysse: [0.0006, 0.0020, 0.0024], nuee: [0.002, 0.012, 0.012], astre: [0, 0.05, 0.6, 0.03], mer: 0 },
   parcours: { zenith: [0.0014, 0.0020, 0.0070], horizon: [0.006, 0.010, 0.026], lueur: [1, 0.5, 0.2], abysse: [0.0008, 0.0014, 0.004], nuee: [0.010, 0.010, 0.026], astre: [0.2, 0, 0.5, 0.03], mer: 0 },
+  arbre: { zenith: [0.0012, 0.0024, 0.0066], horizon: [0.004, 0.010, 0.020], lueur: [0.3, 0.8, 0.7], abysse: [0.001, 0.002, 0.004], nuee: [0.004, 0.009, 0.018], astre: [0, 0.02, 0.8, 0.02], mer: 0 },
+  langues: { zenith: [0.0010, 0.0014, 0.0050], horizon: [0.004, 0.006, 0.018], lueur: [0.4, 0.5, 1], abysse: [0.001, 0.0015, 0.005], nuee: [0.006, 0.007, 0.020], astre: [0, -0.1, 0.7, 0.03], mer: 0 },
+  immeuble: { zenith: [0.0016, 0.0040, 0.0130], horizon: [0.014, 0.020, 0.044], lueur: [1, 0.42, 0.14], abysse: [0.001, 0.002, 0.006], nuee: [0.006, 0.007, 0.014], astre: [0.5, 0, 0.8, 0.10], mer: 1 },
   aube: { zenith: [0.005, 0.030, 0.066], horizon: [0.29, 0.140, 0.038], lueur: [1.6, 0.64, 0.12], abysse: [0.004, 0.008, 0.018], nuee: [0.050, 0.030, 0.012], astre: [0, 0.02, 0.5, 0.55], mer: 1 },
 };
 CIELS.avant = CIELS.nom;
 
 // les étoiles du parcours : en travers sur un écran large, en hauteur sur un téléphone
-const ETAPES_LARGE = [[-10.5, 7.2, 0, 1], [-4.6, 10.8, -1, 1], [1.8, 9.4, 0, 1.1], [7.6, 13.4, -1, 1.5]];
-const ETAPES_HAUTE = [[-4.4, 4.6, 0, 1], [-0.4, 9.0, -1, 1], [-3.6, 13.4, 0, 1.1], [0.6, 18.2, -1, 1.5]];
+const ETAPES_LARGE = [[-11.6, 7.4, 0, 1], [-7.4, 11.4, -1, 1.2], [-1.2, 14.0, 0, 0.9], [-3.8, 8.0, 0, 0.9], [3.2, 9.6, -1, 1.2], [8.4, 13.4, 0, 1.7]];
+const ETAPES_HAUTE = [[-5.2, 3.4, 0, 1], [-2.4, 7.4, -1, 1.2], [-5.0, 12.0, 0, 0.9], [0.8, 4.4, 0, 0.9], [1.2, 9.8, -1, 1.2], [-1.4, 16.0, 0, 1.7]];
 export const etapes = () => (innerWidth / innerHeight < 0.95 ? ETAPES_HAUTE : ETAPES_LARGE);
 export const PAYS = [["France", 2.5, 46.6], ["Royaume-Uni", -2, 53.5], ["États-Unis", -98, 39], ["Singapour", 103.8, 1.35], ["Japon", 138, 36.5]];
 
@@ -67,12 +73,12 @@ export function creerMonde(toile, calque, { nomAvant = null, plein = false } = {
     });
   }
   /** Charge une scène une seule fois. `lire` va chercher ses données. */
-  function charger(nom, lire = () => ({})) {
+  function charger(nom, lire = () => ({}), fabrique = nom) {
     attentes[nom] ??= (async () => {
-      const s = await fabriquer(nom, await lire());
-      const { pos, col, grp, ...reste } = s;
+      const s = await fabriquer(fabrique, await lire());
+      const { pos, col, grp, blocs, ...reste } = s;
       infos[nom] = reste;
-      scenes[nom] = moteur.envoyer({ pos, col, grp });
+      scenes[nom] = moteur.envoyer({ pos, col, grp, blocs });
       placer();
       return { ...reste, scene: scenes[nom] };
     })();
@@ -127,11 +133,13 @@ export function creerMonde(toile, calque, { nomAvant = null, plein = false } = {
     if (!r) return [0, 0, innerWidth, innerHeight];
     return r.left > innerWidth - r.right ? [0, 62, r.left, innerHeight] : [r.right, 62, innerWidth - 44, innerHeight];
   }
+  /** Là où commence le texte d'un écran : la scène s'arrête juste au-dessus. */
+  const debutTexte = (nom) => blocs.find((b) => b.dataset.pose === nom).querySelector(".texte").offsetTop - 8;
   const cadres = {};     // nom → { scene, cible, vers, mini, points… }
   /** Recule juste assez pour que les points (et leur étiquette, large de `l`) tiennent à côté du panneau, puis les centre. */
   function cadrer(nom, c = {}) {
-    const { scene, cible, vers, mini, points = [], marge = 0.05, tourne = false, maxi = 90 } = (cadres[nom] = { ...cadres[nom], ...c });
-    const [g, t, d, b] = libre(nom);
+    const { scene, cible, vers, mini, points = [], marge = 0.05, tourne = false, maxi = 90, place = libre } = (cadres[nom] = { ...cadres[nom], ...c });
+    const [g, t, d, b] = place(nom);
     const l = innerWidth, h = innerHeight;
     const proj = perspective(CHAMP, l / h);
     const n = Math.hypot(...vers);
@@ -148,7 +156,7 @@ export function creerMonde(toile, calque, { nomAvant = null, plein = false } = {
           const x = (nx * 0.5 + 0.5) * l, y = (0.5 - ny * 0.5) * h;
           boite[0] = Math.min(boite[0], x);
           boite[1] = Math.min(boite[1], y);
-          boite[2] = Math.max(boite[2], x + Math.min(nomLarge, (d - g) * 0.26));
+          boite[2] = Math.max(boite[2], x + Math.min(nomLarge, (d - g) * (telephone.matches ? 0.39 : 0.26)));
           boite[3] = Math.max(boite[3], y);
         }
         const tient = devant && boite[2] - boite[0] <= (d - g) * (1 - 2 * marge) && boite[3] - boite[1] <= (b - t) * (1 - 2 * marge);
@@ -212,10 +220,54 @@ export function creerMonde(toile, calque, { nomAvant = null, plein = false } = {
     autour("pre-pres", "pre", [-7, 12, 19], [0, 0, 1]);
     const [ml, mh] = infos.cle?.taille ?? [11, 4];
     autour("cle", "cle", [0, 2.6, 26], [0, 2.6, 0], [[-ml / 2, 1.2, 0], [ml / 2, 1.2 + mh, 0]]);
-    poser("liste", { scene: "parcours", oeil: [0, 2, 26], cible: [0, 14, 0], decalage: [0, 0] });
-    poser("parcours", { scene: "parcours", oeil: [0, 2, petit ? 31 : 26], cible: [0, petit ? 10.4 : 11.4, 0], decalage: petit ? [0, 0.16] : [0, 0.26] });
-    poser("etudes", { scene: "parcours", oeil: [0, 2, 23], cible: [0, 18, -4], decalage: [0, 0] });
+    cadrer("parcours", {
+      scene: "parcours", cible: [0, 11, 0], vers: [0, -9, 26], mini: 24, maxi: 120, marge: 0.02,
+      points: etapes().flatMap(([x, y, z]) => [{ p: [x, y, z] }, { p: [x, petit ? y - 1.5 : y, z], l: petit ? 146 : 250 }]),
+      place: () => (petit ? [6, 74, innerWidth - 6, debutTexte("parcours") - 8] : [innerWidth * 0.04, 96, innerWidth * 0.955, debutTexte("parcours")]),
+    });
+    cadrer("langues", {
+      scene: "langues", cible: [0, 4.4, 0], vers: [0, 0.6, 27], mini: petit ? 20 : 25, maxi: 120, marge: 0.03,
+      points: [[-PAROLE.large / 2, PAROLE.y - 5.4, 0], [PAROLE.large / 2, PAROLE.y + PAROLE.haut / 2, 0]].map((p) => ({ p })),
+      place: () => (petit ? [6, 66, innerWidth - 6, debutTexte("langues")] : [0, 70, innerWidth, debutTexte("langues")]),
+    });
+    // l'immeuble entier, flèche comprise, à droite du texte (au-dessus sur un téléphone)
+    const toit = hauteur(SEMAINES.length);
+    cadrer("rythme", {
+      scene: "immeuble", cible: [0, 14.5, 0], vers: VUE_IMMEUBLE.map((v, i) => v - [0, 14.5, 0][i]), mini: 40, maxi: 200, marge: 0,
+      points: [[0, toit + 5, 0], [-IMMEUBLE.large, 0, -IMMEUBLE.profond], [IMMEUBLE.large, 0, IMMEUBLE.profond]].map((p) => ({ p, l: p[0] > 0 ? 120 : 0 })),
+      place: () => (petit ? [10, 60, innerWidth - 10, debutTexte("rythme")] : [innerWidth * 0.48, 66, innerWidth - 60, innerHeight * 0.80]),
+    });
+    viserEtage();
+    // l'arbre entier, des racines à la cime
+    cadrer("arbre", {
+      scene: "arbre", cible: [0, 5.4, 0], vers: [2.5, 0.6, 37], mini: 24, maxi: 120, marge: 0,
+      points: [[-12.6, 9, 0], [12.9, 6, 0], [0.8, 18.2, 0], [0, petit ? -3 : -5.6, 0]].map((p) => ({ p })),
+      place: () => (petit ? [6, 74, innerWidth - 6, debutTexte("arbre")] : [innerWidth * 0.38, 118, innerWidth - 150, innerHeight * 0.96]),
+    });
+    viserArbre();
     poser("aube", { scene: "aube", oeil: [0, 1.7, 22], cible: [0, 3.1, 0], decalage: petit ? [0, 0.1] : [0, 0.12] });
+  }
+
+  // l'immeuble de près : la caméra monte avec la semaine choisie
+  let etage = 0;
+  function viserEtage() {
+    const y = hauteur(etage), { large: a, profond: b } = IMMEUBLE;
+    cadrer("rythme-pres", {
+      scene: "immeuble", cible: [0, y + 0.6, 0], vers: [-6.4, 1.5, 14], mini: 9, maxi: 60, marge: 0.04,
+      points: [{ p: [-a, y - 2.2, b] }, { p: [a, y + 2.8, b], l: 130 }, { p: [-a, y, -b] }],
+    });
+  }
+
+  // l'arbre de près : la caméra vole jusqu'aux fleurs choisies
+  let fleurs = FLEURS;
+  function viserArbre(liste = fleurs) {
+    fleurs = liste;
+    const boite = [0, 1, 2].map((c) => [Math.min(...liste.map((f) => f.place[c])), Math.max(...liste.map((f) => f.place[c]))]);
+    const cible = boite.map(([a, b]) => (a + b) / 2);
+    cadrer("arbre-pres", {
+      scene: "arbre", cible, vers: [cible[0] * 0.5, 1.4, 15], mini: 10.5, maxi: 90, marge: 0.07,
+      points: liste.flatMap(({ place: [x, y, z], rayon: r }) => [{ p: [x - r, y - r, z] }, { p: [x + r, y + r, z], l: 130 }]),
+    });
   }
 
   // ---------- défilement
@@ -418,6 +470,12 @@ export function creerMonde(toile, calque, { nomAvant = null, plein = false } = {
     if (!scenes[nomB]) { nomB = nomA; passage = 0; }
     if (!scenes[nomA]) { nomA = nomB; passage = 0; }
     if (!scenes[nomA]) { nomA = nomB = "nom"; passage = 0; }
+    let [sceneA, sceneB] = [scenes[nomA], scenes[nomB]];
+    if (mue) {
+      mue.k = Math.min(mue.k + dt / 1.7, 1);
+      if (nomA === nomB && nomA === mue.nom) { sceneA = mue.de; passage = mue.k; }
+      if (mue.k === 1) mue = null;
+    }
     let ciel = melerCiel(CIELS[p.scene], CIELS[q.scene], p.scene === q.scene ? 0 : e);
 
     // ouverture : la mer d'abord, puis une lueur passe et les lettres restent allumées
@@ -443,7 +501,7 @@ export function creerMonde(toile, calque, { nomAvant = null, plein = false } = {
       cible = melange3([1.6 * petit, 1.5, 0], cible, r);
     } else if (auNom > 0) enVue.push({ ...titres.nom, lever: 1, force: auNom });
     // la caméra respire, suit un peu la souris, et tourne quand on fait glisser
-    const tourne = ["films", "ville", "terre", "pre"].includes(sceneIci());
+    const tourne = ["films", "ville", "terre", "pre", "arbre"].includes(sceneIci());
     if (!orbite.tient) {
       orbite.az += orbite.vaz;
       orbite.vaz *= Math.exp(-dt * 3);
@@ -454,7 +512,7 @@ export function creerMonde(toile, calque, { nomAvant = null, plein = false } = {
     const suivi = telephone.matches || calme.matches ? 0 : 1;
     vivant.x += ((souris.la ? souris.x : 0) * suivi - vivant.x) * (1 - Math.exp(-dt * 1.8));
     vivant.y += ((souris.la ? souris.y : 0) * suivi - vivant.y) * (1 - Math.exp(-dt * 1.8));
-    const lent = sceneIci() === "films" ? 0.16 : sceneIci() === "ville" ? 0.12 : 0.03;
+    const lent = sceneIci() === "films" ? 0.16 : sceneIci() === "ville" ? 0.12 : sceneIci() === "arbre" ? 0.10 : 0.03;
     const az = Math.sin(temps * 0.06) * lent + vivant.x * 0.05 + (tourne && sceneIci() !== "terre" ? orbite.az : 0);
     const el = -vivant.y * 0.018 + (tourne && sceneIci() !== "terre" ? orbite.el : 0);
     oeil = tournerAutour(oeil, cible, az, el);
@@ -487,7 +545,7 @@ export function creerMonde(toile, calque, { nomAvant = null, plein = false } = {
     const proj = perspective(CHAMP, l / h);
     dernier = { vue, proj, decalage, oeil, repere, champ: [(tan * l) / h, tan], rotation: tourner(globe.lon, globe.lat) };
     moteur.dessiner({
-      a: scenes[nomA], b: scenes[nomB] ?? scenes[nomA], passage, vue, repere, proj, oeil, decalage,
+      a: scenes[nomA] === scenes[nomB] ? sceneA : scenes[nomA], b: scenes[nomB] ?? scenes[nomA], passage, vue, repere, proj, oeil, decalage,
       champ: [(tan * l) / h, tan], temps, pixels: (h * finesse) / (2 * tan), net: Math.hypot(oeil[0] - cible[0], oeil[1] - cible[1], oeil[2] - cible[2]),
       balai, lampe: lampe.vue, sable: reglage.sable, flou: reglage.flou, seuil, eclat: Math.pow(N / nombre, 0.55), remous: nomA === "avant" || nomA === "pour" ? 0 : 3, globe: dernier.rotation, centreGlobe: TERRE.centre, nombre,
       titres: enVue, fils: fils.force, filsGlobe: fils.globe, halo, voile, ciel,
@@ -498,14 +556,16 @@ export function creerMonde(toile, calque, { nomAvant = null, plein = false } = {
       const avantScene = poses[poseIci]?.scene;
       poseIci = nomPose;
       document.documentElement.dataset.scene = actif.scene;
+      if (avantScene !== actif.scene) toile.style.cursor = "";
       for (const fn of surPose) fn(nomPose, actif.scene);
       if (avantScene !== actif.scene) for (const fn of quandScene.get(actif.scene) ?? []) fn();
     }
     montrerEtiquettes(nomA, nomB, passage);
   }
   let voile = 0;
+  let mue = null;        // une scène en train de changer de forme : { nom, de, k }
 
-  const obstacles = [...document.querySelectorAll(".texte, .panneau, .feuille, .descendre")];
+  const obstacles = [...document.querySelectorAll(".texte > *, .panneau, .descendre")];
   let sousMenu = false;
   function montrerEtiquettes(a, b, passage) {
     const gene = [];
@@ -615,6 +675,14 @@ export function creerMonde(toile, calque, { nomAvant = null, plein = false } = {
       moteur.tendre(liste);
     },
     versPays(lon, lat) { globe.butLon = (lon * Math.PI) / 180; globe.butLat = (lat * Math.PI) / 180; },
+    /** Donne une autre forme à une scène : ses points s'envolent de l'une vers l'autre. */
+    changer(nom, vers) {
+      if (!scenes[vers] || scenes[nom] === scenes[vers]) return;
+      mue = scenes[nom] ? { nom, de: scenes[nom], k: 0 } : null;
+      scenes[nom] = scenes[vers];
+    },
+    viserArbre,
+    allerEtage(n) { etage = n; viserEtage(); },
     pre: moteur.pre,
     surImage: (fn) => surImage.push(fn),
     surClic: (fn) => surClic.push(fn),

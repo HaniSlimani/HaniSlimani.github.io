@@ -37,6 +37,7 @@
   <a class="marque" href="#accueil">Hani Slimani</a>
   <nav aria-label="Sections" data-t-aria="nav">
     <a href="#zhflix" data-t="nav-projets">Projets</a>
+    <a href="#competences" class="large" data-t="nav-competences">Compétences</a>
     <a href="#parcours" data-t="nav-parcours">Parcours</a>
     <a href="#contact" data-t="nav-contact">Contact</a>
   </nav>
@@ -285,10 +286,28 @@
       <p><a class="lien-code" href="https://github.com/HaniSlimani/vigenere-codebreaker" data-t="code-vigenere">Code de vigenere-codebreaker</a></p>
     </div>
   </div>
-  <div class="ecran page" data-pose="liste">
-    <div class="feuille">
-      <h3 data-t="titre-avant">Et aussi, en licence</h3>
-      <ul class="index" id="index"></ul>
+</section>
+
+<section class="acte" id="competences" data-nom="Compétences" data-nom-en="Skills">
+  <div class="ecran" data-pose="arbre">
+    <div class="texte">
+      <h2 data-t="arbre-titre">Une branche par outil, une fleur par projet</h2>
+      <p id="texte-arbre">Cet arbre pousse avec mes 14 projets. Approchez-vous d'une fleur, elle vous dit à quoi l'outil a servi.</p>
+      <p data-t="arbre-racines">En bas, les racines : ce que m'a appris ma licence d'informatique.</p>
+    </div>
+  </div>
+  <div class="ecran outil gauche" data-pose="arbre-pres">
+    <div class="panneau large" id="demo-outils">
+      <h3 data-t="arbre-essai">Quel outil, dans quel projet ?</h3>
+      <div class="onglets" role="group" aria-label="Point de départ" data-t-aria="point-depart">
+        <button type="button" data-par="outil" aria-pressed="true" data-t="par-outil">Par outil</button>
+        <button type="button" data-par="projet" aria-pressed="false" data-t="par-projet">Par projet</button>
+      </div>
+      <div class="puces" id="puces-outils" role="group" aria-label="Outils" data-t-aria="f-outils"></div>
+      <div class="puces" id="puces-projets" role="group" aria-label="Projets" data-t-aria="nav-projets" hidden></div>
+      <ul class="preuves" id="preuves" aria-live="polite"></ul>
+      <p class="suite-projet" id="suite-projet" hidden></p>
+      <p class="note" id="note-arbre" hidden></p>
     </div>
   </div>
 </section>
@@ -297,30 +316,42 @@
   <div class="ecran bas" data-pose="parcours">
     <div class="texte centre">
       <h2 data-t="titre-parcours">La prochaine étoile, c'est votre entreprise ?</h2>
+      <p data-t="parcours-emplois">En bleu, deux emplois menés en même temps que la licence.</p>
+      <ol class="etapes-ecrites" id="etapes-ecrites"></ol>
     </div>
   </div>
-  <div class="ecran page" data-pose="etudes">
-    <div class="feuille">
-      <div class="frise" id="frise"></div>
-      <div class="colonnes">
-        <div class="rythme">
-          <h3 data-t="rythme-titre">Mon rythme en alternance</h3>
-          <div id="semaines"></div>
-          <p class="cle-rythme"><span class="case entreprise"></span> <span data-t="en-entreprise">en entreprise</span> <span class="case"></span> <span data-t="a-univ">à l'université</span></p>
-        </div>
-        <div class="outils">
-          <h3 data-t="outils-titre">Les outils, projet par projet</h3>
-          <div class="defile"><table id="matrice"></table></div>
-          <p class="note" data-t="outils-note">Power BI et Power Query : j'apprends encore. En licence : Java, C et OCaml.</p>
-        </div>
+</section>
+
+<section class="acte" id="langues" data-nom="Langues" data-nom-en="Languages">
+  <div class="ecran bas" data-pose="langues">
+    <div class="texte centre">
+      <h2 data-t="titre-langues">Je vous réponds dans quatre langues</h2>
+      <div class="langues" id="liste-langues" role="group" aria-label="Langues" data-t-aria="f-langues"></div>
+      <p class="note" data-t="cote">Et loin de l'écran : volley en équipe (j'ai été capitaine), musculation, natation et voyages.</p>
+    </div>
+  </div>
+</section>
+
+<section class="acte" id="rythme" data-nom="Rythme" data-nom-en="Schedule">
+  <div class="ecran" data-pose="rythme">
+    <div class="texte">
+      <h2><span id="compte-rythme">322</span> <span id="suite-rythme">jours chez vous</span></h2>
+      <p data-t="rythme-texte">Un étage par semaine, une fenêtre par jour, de janvier 2027 à septembre 2028. Quand elle est jaune, je suis en entreprise. Quand elle est bleue, à l'université.</p>
+      <p data-t="rythme-fin">En février 2028, les cours s'arrêtent : l'immeuble reste allumé tous les jours, jusqu'en haut.</p>
+    </div>
+  </div>
+  <div class="ecran outil gauche" data-pose="rythme-pres">
+    <div class="panneau" id="demo-rythme">
+      <h3 data-t="rythme-essai">Montez dans les étages</h3>
+      <label class="reglette" for="semaine"><span data-t="semaine-du">Semaine du</span> <output id="valeur-semaine" for="semaine">4 janvier 2027</output></label>
+      <div class="glissiere">
+        <div class="barrette" id="barrette" aria-hidden="true"></div>
+        <input id="semaine" type="range" min="0" max="88" step="1" value="0">
       </div>
-      <dl class="faits larges">
-        <div><dt data-t="f-langues">Langues</dt><dd data-t="langues">Français et arabe bilingue, anglais courant (C1), kabyle langue maternelle</dd></div>
-        <div><dt data-t="f-terrain">Sur le terrain</dt><dd data-t="terrain">Deux emplois pendant la licence : conseil et vente chez Nespresso, rayon et stocks chez Auchan</dd></div>
-        <div><dt data-t="f-engagement">Engagement</dt><dd data-t="engagement">Délégué du groupe 1 du M1 MIAGE</dd></div>
-        <div><dt data-t="f-bac">Baccalauréat</dt><dd data-t="bac">Mathématiques, mention Très bien (17,27 sur 20), Béjaïa, Algérie, 2023</dd></div>
-        <div><dt data-t="f-cote">À côté</dt><dd data-t="cote">Volley en équipe (j'ai été capitaine), musculation, natation, voyages</dd></div>
-      </dl>
+      <ol class="jours-semaine" id="jours-semaine"></ol>
+      <p class="conclusion" id="conclusion-rythme" aria-live="polite"></p>
+      <div class="onglets petits periodes" id="periodes" role="group" aria-label="Périodes" data-t-aria="periodes"></div>
+      <p class="note" data-t="rythme-note">Calendrier officiel du groupe 1, congés payés non déduits. La deuxième année est encore prévisionnelle.</p>
     </div>
   </div>
 </section>

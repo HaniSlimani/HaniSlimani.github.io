@@ -1,6 +1,7 @@
 // Le moteur : des points de lumière en WebGL2, sans bibliothèque.
 // Un point a une place dans la scène A et une dans la scène B ; la carte graphique le fait voyager.
 
+import { IMMEUBLE, SEMAINES } from "./calendrier.js";
 import { TOUR } from "./reperes.js";
 
 export const LARGEUR = 512;
@@ -10,7 +11,7 @@ export const GROUPES = 2048; // films, communes, pays… chacun peut s'allumer o
 
 // ce que fait un point une fois posé
 export const FIXE = 0, MER = 1, REFLET = 2, ETOILE = 3, FILM = 4, CARTE = 5, FRAUDE = 6, TRAINEE = 7, VILLE = 8, GLOBE = 9, PRE = 10, SOLEIL = 11, CHEMIN = 12, VOIE = 13,
-  ANNEAU = 14, SIGNE = 15, FAISCEAU = 16, TRAFIC = 17, FLEUVE = 18, PHARE = 19;
+  ANNEAU = 14, SIGNE = 15, FAISCEAU = 16, TRAFIC = 17, FLEUVE = 18, PHARE = 19, RAMEAU = 20, AIGRETTE = 21, GRAINE = 22, FENETRE = 23, ASCENSEUR = 24, CORDE = 25;
 
 const POINTS_VERT = `#version 300 es
 precision highp float;
@@ -54,6 +55,13 @@ vec4 hasard(uint n) {
   v ^= v >> 16u;
   v.x += v.y * v.w; v.y += v.z * v.x; v.z += v.x * v.y; v.w += v.y * v.z;
   return vec4(v) / 4294967295.;
+}
+
+// l'arbre bouge à peine en bas, un peu plus en haut
+vec3 vent(vec3 p) {
+  float v = max(p.y, 0.);
+  v *= v;
+  return v * vec3(sin(uTemps * .55 + p.y * .22 + p.z * .3) * .0011, sin(uTemps * .8 + p.x * .5) * .0004, cos(uTemps * .47 + p.x * .2) * .0008);
 }
 
 // place d'un point dans une scène, avec la vie qui va avec
@@ -190,9 +198,43 @@ void poser(sampler2D tPos, sampler2D tCol, usampler2D tGrp, sampler2D tEtat, ive
   } else if (genre == ${CHEMIN}) {
     p.y += houle(p.xz);
     float s = pente(p.xz);
-    eclat = .1 + 4.2 * pow(max(s - .15, 0.), 2.);
+    eclat = (.1 + 4.2 * pow(max(s - .15, 0.), 2.)) * min(etat.r, 1.);
   } else if (genre == ${VOIE}) {
     eclat = .8 + .3 * sin(t * (.4 + g.y) + g.z * 6.28);
+  } else if (genre == ${RAMEAU}) {
+    // un brin de l'arbre ; q.w dit à quelle distance de la racine on est, et la sève monte
+    taille = mix(.046, .030, smoothstep(7., 20., q.w));
+    float seve = pow(fract(q.w * .050 - t * .095 + float(groupe) * .137 + floor(g.x * 3.) / 3.), 26.);
+    float vif = max(etat.g - 1., 0.);
+    p += vent(p);
+    eclat = (.40 + .14 * sin(t * (.5 + g.y) + g.z * 6.28)) * mix(.16, 1., min(etat.r, 1.)) * (1. + 1.4 * vif) + seve * (2.6 + 3. * vif) * min(etat.r, 1.);
+    couleur = mix(couleur, vec3(1., .93, .78), clamp(seve * .7 + vif * .3, 0., 1.));
+  } else if (genre == ${AIGRETTE}) {
+    p += vent(p);
+    float vif = max(etat.g - 1., 0.);
+    eclat = etat.r * (.84 + .2 * sin(t * (.6 + g.y * 1.6) + g.z * 6.28)) * (1. + .9 * vif);
+    couleur = mix(couleur, vec3(1.), clamp(vif * .35, 0., .6));
+    taille *= 1. + .25 * vif;
+  } else if (genre == ${GRAINE}) {
+    // des graines de lumière partent avec le vent
+    float vie = fract(t * (.016 + .012 * g.y) + g.x);
+    p += vec3(vie * (8. + 7. * g.z), sin(vie * 7. + g.w * 6.28) * .9 + vie * (g.y * 5. - 2.4), cos(vie * 5. + g.y * 6.) * 1.5);
+    eclat = smoothstep(0., .08, vie) * smoothstep(1., .55, vie) * (.7 + .3 * sin(t * 2. + g.w * 9.)) * min(etat.r, 1.);
+  } else if (genre == ${CORDE}) {
+    // des cordes tendues, qui vibrent quand un mot est dit ; etat.g donne la force de la voix
+    float voix = .15 + max(etat.g - 1., 0.);
+    float s = p.z * 5., pres = exp(-p.x * p.x / 150.);
+    float onde = sin(p.x * 1.1 - t * 4.6 + s * .35) * .5 + sin(p.x * 2.6 + t * 6.8 + s * .7) * .32 + sin(p.x * 5.7 - t * 10. + s * 1.1) * .18;
+    p.y += onde * pres * voix * (.62 + .38 * sin(t * 5.3 + p.x * .22 + 2. * sin(t * 1.9)));
+    eclat = (.22 + .78 * pres) * (.8 + .25 * sin(t * (.5 + g.y) + g.z * 6.28)) * (1. + .5 * voix);
+  } else if (genre == ${FENETRE}) {
+    // un jour du calendrier : ses ampoules s'allument l'une après l'autre
+    float allume = smoothstep(g.x * .6, g.x * .6 + .4, etat.r);
+    eclat = mix(.03, max(etat.r, 1.), allume) * (.88 + .12 * sin(t * (.3 + g.y * .6) + g.z * 6.28)) * (1. + 1.1 * max(etat.g - 1., 0.));
+    couleur = mix(couleur, vec3(1., .97, .90), clamp(etat.g - 1., 0., .75));
+  } else if (genre == ${ASCENSEUR}) {
+    float n = float(groupe);
+    p.y += ${(SEMAINES.length * IMMEUBLE.etage).toFixed(2)} * smoothstep(.03, .97, .5 - .5 * cos(t * (.07 + .026 * n) + n * 1.9));
   }
 }
 
@@ -268,7 +310,40 @@ void main() {
     float x = q.x * .6667;
     a = mix(abs(x) < .5 ? texture(uSignes, vec2((vSigne + .5 + x) / 16., gl_PointCoord.y)).a * 1.4 : 0., a * .5, vDisque * vDisque);
   }
-  sortie = vec4(vCouleur * vEclat * a, 1.);
+  sortie = vec4(vCouleur * vEclat * a, 0.);
+}`;
+
+// Les immeubles : des blocs pleins et sombres, qui cachent le ciel et les lumières derrière eux.
+const BLOC_VERT = `#version 300 es
+precision highp float;
+layout(location = 0) in vec4 aPlace;   // x, z, demi-largeur, demi-profondeur
+layout(location = 1) in vec2 aHaut;    // bas, haut
+uniform mat4 uVue, uProj;
+uniform vec2 uDecalage;
+uniform vec3 uOeil;
+out float vLoin;
+out float vHaut;
+void main() {
+  int face = gl_VertexID / 6, c = gl_VertexID % 6;
+  vec2 uv = vec2(c == 1 || c == 2 || c == 4, c == 2 || c == 4 || c == 5) * 2. - 1.;
+  vec3 p = face == 0 ? vec3(uv.x, uv.y, 1.) : face == 1 ? vec3(uv.x, uv.y, -1.) : face == 2 ? vec3(1., uv.y, uv.x) : face == 3 ? vec3(-1., uv.y, uv.x) : vec3(uv.x, 1., uv.y);
+  p = vec3(aPlace.x + p.x * aPlace.z, mix(aHaut.x, aHaut.y, p.y * .5 + .5), aPlace.y + p.z * aPlace.w);
+  vLoin = distance(p, uOeil);
+  vHaut = p.y;
+  gl_Position = uProj * uVue * vec4(p, 1.);
+  gl_Position.xy += uDecalage * gl_Position.w;
+}`;
+const BLOC_FRAG = `#version 300 es
+precision highp float;
+in float vLoin;
+in float vHaut;
+uniform vec3 uBrume;
+uniform float uForce;
+out vec4 sortie;
+void main() {
+  // plus un immeuble est loin, plus l'air de la ville l'éclaircit, surtout au ras du sol
+  float air = (1. - exp(-max(vLoin - 40., 0.) * .010)) * (.35 + .65 * exp(-vHaut * .10));
+  sortie = vec4(uBrume * air * uForce, uForce);
 }`;
 
 // Les fils : arcs entre pays, liens entre films, constellation. Des points posés sur une courbe.
@@ -431,7 +506,7 @@ void main() {
   float bord = dot(c, c);
   vec2 ecart = c * bord * .006;
   vec3 pts = vec3(texture(uPoints, uv + ecart).r, texture(uPoints, uv).g, texture(uPoints, uv - ecart).b);
-  vec3 x = texture(uFondImage, uv).rgb + pts + texture(uHalo, uv).rgb * uHaloForce;
+  vec3 x = texture(uFondImage, uv).rgb * (1. - clamp(texture(uPoints, uv).a, 0., 1.)) + pts + texture(uHalo, uv).rgb * uHaloForce;
   x *= 1. - bord * .62;
   x *= uVoile;
   x = pow(film(x * .92), vec3(1. / 2.2));
@@ -466,6 +541,7 @@ export function creerMoteur(toile) {
   const prog = {
     points: programme(POINTS_VERT, POINTS_FRAG),
     fils: programme(FILS_VERT, POINTS_FRAG),
+    bloc: programme(BLOC_VERT, BLOC_FRAG),
     titre: programme(TITRE_VERT, TITRE_FRAG),
     fond: programme(PLEIN, FOND),
     reduire: programme(PLEIN, REDUIRE),
@@ -490,7 +566,7 @@ export function creerMoteur(toile) {
   const etatNeutre = new Uint8Array(GROUPES * 4).fill(64); // 64 / 255 × 4 ≈ 1
 
   /** Une scène devient trois textures : places, couleurs, groupes. */
-  function envoyer({ pos, col, grp }) {
+  function envoyer({ pos, col, grp, blocs }) {
     const etat = new Uint8Array(etatNeutre);
     const s = {
       pos: texture(LARGEUR, HAUTEUR, F32, pos),
@@ -499,11 +575,26 @@ export function creerMoteur(toile) {
       etat: texture(GROUPES, 1, U8, etat),
       valeurs: etat,
       change: false,
+      blocs: null,
     };
+    if (blocs) {
+      const vao = gl.createVertexArray(), t = gl.createBuffer();
+      gl.bindVertexArray(vao);
+      gl.bindBuffer(gl.ARRAY_BUFFER, t);
+      gl.bufferData(gl.ARRAY_BUFFER, blocs, gl.STATIC_DRAW);
+      [[4, 0], [2, 16]].forEach(([taille, debut], i) => {
+        gl.enableVertexAttribArray(i);
+        gl.vertexAttribPointer(i, taille, gl.FLOAT, false, 24, debut);
+        gl.vertexAttribDivisor(i, 1);
+      });
+      gl.bindVertexArray(null);
+      s.blocs = { vao, t, n: blocs.length / 6 };
+    }
     return s;
   }
   function oublier(s) {
     for (const k of ["pos", "col", "grp", "etat"]) gl.deleteTexture(s[k]);
+    if (s.blocs) { gl.deleteVertexArray(s.blocs.vao); gl.deleteBuffer(s.blocs.t); }
   }
 
   /** Une toile 2D devient une image nette à toutes les tailles. */
@@ -556,7 +647,10 @@ export function creerMoteur(toile) {
   let finesse = 0;
   function mesurer(L, H, f = 1) {
     if (L === taille[0] && H === taille[1] && f === finesse) return;
-    if (images) for (const c of [images.points, images.fond, ...images.halo]) { gl.deleteTexture(c.t); gl.deleteFramebuffer(c.f); }
+    if (images) {
+      for (const c of [images.points, images.fond, ...images.halo]) { gl.deleteTexture(c.t); gl.deleteFramebuffer(c.f); }
+      gl.deleteRenderbuffer(images.profondeur);
+    }
     taille = [L, H];
     finesse = f;
     toile.width = L;
@@ -569,7 +663,12 @@ export function creerMoteur(toile) {
       b = Math.max(b >> 1, 2);
       halo.push(cible(a, b));
     }
-    images = { points: cible(l, h), fond: cible(Math.max(l >> 2, 2), Math.max(h >> 2, 2)), halo };
+    const points = cible(l, h);
+    const profondeur = gl.createRenderbuffer();
+    gl.bindRenderbuffer(gl.RENDERBUFFER, profondeur);
+    gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, l, h);
+    gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, profondeur);
+    images = { points, profondeur, fond: cible(Math.max(l >> 2, 2), Math.max(h >> 2, 2)), halo };
   }
 
   const lier = (p, noms) => Object.entries(noms).forEach(([nom, t], i) => {
@@ -626,13 +725,31 @@ export function creerMoteur(toile) {
 
     // les points s'ajoutent les uns aux autres, comme de vraies lumières
     vers(images.points);
-    gl.clearColor(0, 0, 0, 1);
-    gl.clear(gl.COLOR_BUFFER_BIT);
+    const { a, b } = v;
+    gl.clearColor(0, 0, 0, 0);
+    const murs = (a === b ? [[a, 1]] : [[a, 1 - v.passage * 2.5], [b, v.passage * 2.5 - 1.5]]).filter(([s, force]) => s.blocs && force > 0);
+    if (murs.length) {
+      gl.enable(gl.DEPTH_TEST);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      p = prog.bloc;
+      gl.useProgram(p.pr);
+      gl.uniformMatrix4fv(p.u.uVue, false, v.vue);
+      gl.uniformMatrix4fv(p.u.uProj, false, v.proj);
+      gl.uniform2fv(p.u.uDecalage, v.decalage);
+      gl.uniform3fv(p.u.uOeil, v.oeil);
+      gl.uniform3fv(p.u.uBrume, v.ciel.horizon.map((x, i) => x * 0.8 + v.ciel.lueur[i] * v.ciel.astre[3] * 0.42));
+      for (const [s, force] of murs) {
+        gl.uniform1f(p.u.uForce, Math.min(force, 1));
+        gl.bindVertexArray(s.blocs.vao);
+        gl.drawArraysInstanced(gl.TRIANGLES, 0, 30, s.blocs.n);
+      }
+      gl.bindVertexArray(vide);
+      gl.depthMask(false);
+    } else gl.clear(gl.COLOR_BUFFER_BIT);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE);
     p = prog.points;
     gl.useProgram(p.pr);
-    const { a, b } = v;
     for (const s of [a, b]) {
       if (!s.change) continue;
       s.change = false;
@@ -672,6 +789,8 @@ export function creerMoteur(toile) {
       gl.bindVertexArray(vide);
     }
     gl.disable(gl.BLEND);
+    gl.disable(gl.DEPTH_TEST);
+    gl.depthMask(true);
 
     // le halo : on réduit l'image six fois, puis on la remonte en l'étalant
     let source = images.points;

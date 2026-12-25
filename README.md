@@ -2,7 +2,7 @@
 
 Le site : https://hanislimani.github.io/
 
-Tout le site est une seule nuit, dessinée avec 131 072 points de lumière. Quand on défile, les mêmes points changent de place : la mer sous mon nom, puis un ciel de films, une carte bancaire, Paris la nuit, la Terre, une prairie, et le lever du jour sur le contact. Chaque scène est faite avec les données d'un projet, et chaque projet s'utilise dans la page, en français ou en anglais.
+Tout le site est une seule nuit, dessinée avec 131 072 points de lumière. Quand on défile, les mêmes points changent de place : la mer sous mon nom, puis un ciel de films, une carte bancaire, Paris la nuit, la Terre, une prairie, un arbre, un immeuble, et le lever du jour sur le contact. Chaque projet s'utilise dans la page, en français ou en anglais.
 
 | La scène | Ce que montrent les points | Ce qu'on peut y faire | Le projet |
 | --- | --- | --- | --- |
@@ -13,7 +13,14 @@ Tout le site est une seule nuit, dessinée avec 131 072 points de lumière. Quan
 | La prairie | La simulation en direct : moutons blancs, loups rouges | Changer les trois règles | [predator-prey-simulation](https://github.com/HaniSlimani/predator-prey-simulation) |
 | Le mot en vert | La clé retrouvée d'un texte chiffré | Changer le texte ou la clé | [vigenere-codebreaker](https://github.com/HaniSlimani/vigenere-codebreaker) |
 
-`?pour=ENGIE` à la fin de l'adresse ouvre le site sur le nom d'une entreprise, avant le mien.
+La fin parle de moi, avec les mêmes points :
+
+- **Un arbre** : une branche par outil, une fleur par projet où il a servi (28 fleurs pour 14 projets). On choisit un outil ou un projet, la caméra vole vers ses fleurs, et la page dit à quoi l'outil a servi.
+- **Une constellation** : mes études et mes deux emplois.
+- **Un bonjour** qui passe du français à l'anglais, à l'arabe et au kabyle.
+- **Un immeuble** : un étage par semaine et une fenêtre par jour d'alternance, de janvier 2027 à septembre 2028, d'après le calendrier officiel de mon master. Jaune en entreprise, bleu à l'université.
+
+`?pour=ENGIE` à la fin de l'adresse ouvre le site sur le nom d'une entreprise, avant le mien, et l'écrit en haut de l'immeuble.
 
 ## Lancer le site
 
@@ -32,6 +39,9 @@ index.html, style.css   la page et sa mise en forme
 js/app.js               assemble le tout
 js/moteur.js            le moteur de points, en WebGL2 sans bibliothèque
 js/scenes.js            où va chaque point dans chaque scène
+js/scenes_parcours.js   les scènes de la fin : l'arbre, les langues, l'immeuble
+js/branches.js          la forme de l'arbre, calculée depuis la liste des projets
+js/calendrier.js        le calendrier d'alternance, jour par jour
 js/monde.js             la caméra, le défilement, la souris, les étiquettes
 js/carte_bancaire.js    ce qui est dessiné sur la carte de la fraude
 js/communes.js          contours des communes et plan des rues
@@ -43,6 +53,7 @@ construction/           scripts Python qui ont préparé donnees/
 ```
 
 - Chaque point garde deux places, celle de la scène quittée et celle de la scène suivante. La carte graphique calcule le trajet, avec un départ décalé d'un point à l'autre.
+- Les immeubles sont les seuls objets pleins : des blocs sombres dessinés avant les points, qui cachent ce qu'il y a derrière eux.
 - Les scènes sont fabriquées dans un worker (`js/atelier.js`) pour que l'image ne saccade pas pendant ce temps.
 - Si l'appareil peine, le site réduit la finesse puis le nombre de points, et les phrases comme « un point pour deux logements » suivent.
 - Sans WebGL2, une photo remplace chaque scène, et tous les outils marchent. `?qualite=max` à la fin de l'adresse garde tous les points, même si l'appareil peine. Avec l'option « réduire les animations » du système, rien ne bouge tout seul.
@@ -86,4 +97,4 @@ python construction/terre.py package/countries-50m.json donnees/terre.bin donnee
 - Paiements : jeu [Credit Card Fraud Detection](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) de l'ULB. Le site ne contient que les notes du modèle, aucune transaction.
 - Films : titres et années de [TMDB](https://www.themoviedb.org/). Ce site utilise les données de TMDB sans être approuvé ni certifié par TMDB.
 - Inflation : prévisions du FMI, octobre 2026.
-- Bibliothèques : [sql.js](https://sql.js.org/) (MIT), [ONNX Runtime Web](https://onnxruntime.ai/) (MIT). Modèle : [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) (Apache 2.0). Police : [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk) (OFL 1.1). Les textes complets sont dans `vendor/licences/`.
+- Bibliothèques : [sql.js](https://sql.js.org/) (MIT), [ONNX Runtime Web](https://onnxruntime.ai/) (MIT). Modèle : [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) (Apache 2.0). Police : [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk) (OFL 1.1). Les mots « مرحبا » et « ⴰⵣⵓⵍ » sont tracés depuis Readex Pro et Noto Sans Tifinagh (OFL 1.1). Les textes complets sont dans `vendor/licences/`.

@@ -2,6 +2,7 @@
 
 import { codeActuel, lireCommunes, lireRues } from "./communes.js";
 import * as S from "./scenes.js";
+import * as P from "./scenes_parcours.js";
 
 export const FABRIQUES = {
   films: ({ films, vecteurs }) => S.sceneFilms(films, vecteurs),
@@ -22,6 +23,9 @@ export const FABRIQUES = {
   terre: ({ bits, pays, noms }) => S.sceneTerre(bits, pays, noms),
   pre: () => S.scenePre(),
   parcours: ({ etapes }) => S.sceneParcours(etapes),
+  arbre: () => P.sceneArbre(),
+  parole: (d) => P.sceneParole(d),
+  immeuble: (d) => P.sceneImmeuble(d),
   aube: () => S.sceneAube(),
 };
 

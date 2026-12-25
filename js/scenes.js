@@ -6,7 +6,7 @@ import { chercheur, dedans } from "./communes.js";
 import { TOUR } from "./reperes.js";
 import { N, FIXE, MER, REFLET, ETOILE, FILM, CARTE as POINT_CARTE, FRAUDE, TRAINEE, ANNEAU, SIGNE, FAISCEAU, VILLE, GLOBE, PRE, SOLEIL, CHEMIN, VOIE, TRAFIC, FLEUVE, PHARE } from "./moteur.js";
 
-function feuille() {
+export function feuille() {
   const pos = new Float32Array(N * 4);
   const col = new Uint8Array(N * 4);
   const grp = new Uint16Array(N);
@@ -59,9 +59,22 @@ export function composer(texte, { corps = 300, graisse = 400, serre = -0.045, bo
   return c;
 }
 
+/** Un mot donné en contours, sur une toile. */
+export function dessinerTrace({ trace, boite: [x0, y0, x1, y1] }, haut = 300) {
+  const e = haut / (y1 - y0), bord = 12;
+  const c = document.createElement("canvas");
+  c.width = Math.ceil((x1 - x0) * e) + bord * 2;
+  c.height = haut + bord * 2;
+  const x = c.getContext("2d", { willReadFrequently: true });
+  x.setTransform(e, 0, 0, e, bord - x0 * e, bord - y0 * e);
+  x.fillStyle = "#fff";
+  x.fill(new Path2D(trace));
+  return c;
+}
+
 /** Les places d'un texte : l'intérieur des lettres, leurs bords, et la boîte qui les contient. */
-export function lettres(texte, options) {
-  const c = composer(texte, options);
+export const lettres = (texte, options) => places(composer(texte, options));
+export function places(c) {
   const { data, width, height } = c.getContext("2d").getImageData(0, 0, c.width, c.height);
   const plein = (i, j) => i >= 0 && j >= 0 && i < width && j < height && data[(j * width + i) * 4 + 3] > 120;
   const dedans = [], bords = [];
@@ -80,7 +93,7 @@ export function lettres(texte, options) {
 const AMBRE = [1, 0.58, 0.22], BLANC = [1, 0.97, 0.9], LUNE = [0.45, 0.66, 1];
 
 /** Une mer vue de près : plus serrée au loin, comme l'œil la voit. */
-function mer(f, h, debut, nombre, { pres = 7, loin = 125, z0 = 19, large = 3, force = 0.75, teinte = LUNE, genre = MER } = {}) {
+export function mer(f, h, debut, nombre, { pres = 7, loin = 125, z0 = 19, large = 3, force = 0.75, teinte = LUNE, genre = MER } = {}) {
   for (let i = debut; i < debut + nombre; i++) {
     const d = pres * Math.pow(loin / pres, h());
     const x = (h() * 2 - 1) * (d * 0.95 + large);
@@ -90,7 +103,7 @@ function mer(f, h, debut, nombre, { pres = 7, loin = 125, z0 = 19, large = 3, fo
   }
 }
 
-function etoiles(f, h, debut, nombre, { bas = 1, rayon = 95, force = 1, finesse = 1 } = {}) {
+export function etoiles(f, h, debut, nombre, { bas = 1, rayon = 95, force = 1, finesse = 1 } = {}) {
   const teintes = [[0.62, 0.76, 1], [0.85, 0.92, 1], [1, 0.95, 0.86], [1, 0.8, 0.56]];
   for (let i = debut; i < debut + nombre; i++) {
     const a = (h() - 0.5) * 2.6;

@@ -1,7 +1,7 @@
 // immo-idf : une vraie base SQL dans le navigateur (SQLite compilé en WebAssembly)
 
 import { csv, prixCommunes } from "./donnees.js";
-import { INDEX, PROJETS } from "./contenus.js";
+import { PROJETS } from "./contenus.js";
 import { langue, nombre, selonLangue, t } from "./textes.js";
 
 const EXEMPLES = [
@@ -81,7 +81,7 @@ async function ouvrirBase() {
     csv("prix_departements.csv"),
   ]);
   const b = new SQL.Database();
-  const projets = [...PROJETS, ...INDEX].map((p) => ({ nom: p.nom, annee: p.annee ?? null, outils: p.outils, depot: p.depot ? `github.com/HaniSlimani/${p.depot}` : null }));
+  const projets = PROJETS.map((p) => ({ nom: p.nom[0], annee: p.annee ?? null, outils: p.outils, depot: p.depot ? `github.com/HaniSlimani/${p.depot}` : null }));
   b.run("BEGIN");
   for (const [table, lignes] of [["prix_communes", communes], ["prix_departements", departements], ["projets", projets]]) {
     const colonnes = Object.entries(TABLES[table]);

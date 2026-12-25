@@ -2,16 +2,19 @@
 // pour qu'une panne dans l'un n'empêche pas les autres de marcher.
 
 import { dessinerCarte } from "./carte_bancaire.js";
+import { demarrerCompetences } from "./competences.js";
 import { surveiller } from "./defiler.js";
 import { json, octets } from "./donnees.js";
 import { demarrerFilms, lireFilms } from "./films.js";
 import { demarrerFraude } from "./fraude.js";
+import { chargerLangues, demarrerLangues } from "./langues.js";
 import { demarrerLoups } from "./loups.js";
 import { copier } from "./message.js";
 import { creerMonde, etapes, PAYS } from "./monde.js";
 import { demarrerPalette } from "./palette.js";
 import { demarrerParcours } from "./parcours.js";
 import { demarrerRequetes } from "./requetes.js";
+import { demarrerRythme, enseigne } from "./rythme.js";
 import { demarrerSalaires } from "./salaires.js";
 import { demarrerServices } from "./services.js";
 import { changerLangue, langue, selonLangue, t } from "./textes.js";
@@ -117,7 +120,10 @@ if (!monde) {
   racine.classList.add("sans-3d");
 }
 
-essayer("parcours", () => demarrerParcours(monde));
+essayer("parcours", () => demarrerParcours(monde, pour));
+essayer("compétences", () => demarrerCompetences(monde));
+essayer("langues", () => demarrerLangues(monde));
+essayer("rythme", () => demarrerRythme(monde, pour));
 essayer("services", demarrerServices);
 essayer("fraude", () => demarrerFraude(monde));
 essayer("salaires", () => demarrerSalaires(monde));
@@ -160,7 +166,10 @@ if (monde) {
     return { bits, pays, noms: PAYS.map(([nom]) => nom) };
   }));
   await essayer("prairie", () => monde.charger("pre"));
+  await essayer("arbre", () => monde.charger("arbre"));
   await essayer("parcours en 3D", () => monde.charger("parcours", () => ({ etapes: etapes() })));
+  await essayer("langues en 3D", () => chargerLangues(monde));
+  await essayer("immeuble", () => monde.charger("immeuble", () => ({ enseignes: pour ? [enseigne(pour), enseigne(pour)] : ["Votre entreprise", "Your company"].map(enseigne) })));
   await essayer("aube", () => monde.charger("aube"));
 }
 racine.dataset.pret = "tout";
