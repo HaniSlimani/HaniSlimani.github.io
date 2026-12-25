@@ -1,906 +1,369 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hani Slimani — Portfolio Data & Dev</title>
-<meta name="description" content="Étudiant en L3 Informatique à Sorbonne Université — orienté Data Science, systèmes et sécurité. Recherche alternance 2 ans à partir de septembre 2026.">
-<meta property="og:title" content="Hani Slimani — Portfolio Data & Dev">
-<meta property="og:description" content="Étudiant en L3 Informatique à Sorbonne Université — orienté Data Science, systèmes et sécurité.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hani Slimani, alternance data</title>
+<meta name="description" content="Hani Slimani, étudiant en M1 MIAGE à Université Paris Cité, cherche une alternance en data en Île-de-France. Quatre projets à essayer directement dans la page.">
+<meta name="theme-color" content="#04060b">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="images/icone.svg" type="image/svg+xml">
+<link rel="canonical" href="https://hanislimani.github.io/">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23000'/%3E%3Ctext x='50' y='68' font-family='Arial' font-size='60' font-weight='900' text-anchor='middle' fill='%23fff'%3EH%3C/text%3E%3C/svg%3E">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#000;
-  --surface:rgba(20,20,22,0.6);
-  --surface-2:rgba(28,28,30,0.7);
-  --border:rgba(255,255,255,0.08);
-  --border-hover:rgba(255,255,255,0.22);
-  --text:#ededed;
-  --text-muted:#999;
-  --text-dim:#666;
-  --white:#fff;
-  --sans:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,monospace;
-  --radius:16px;
-  --blue:#2d7fff;
-  --violet:#7c3aed;
-  --pink:#ec4899;
-  --data-accent:#60a5fa;
-  --linkedin:#0A66C2;
-  --github:#f0f6fc;
-}
-html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-body{
-  background:var(--bg);color:var(--text);
-  font-family:var(--sans);font-size:16px;line-height:1.6;
-  overflow-x:hidden;letter-spacing:-0.011em;
-  min-height:100vh;position:relative;
-}
-::selection{background:#fff;color:#000}
-::-webkit-scrollbar{width:0;height:0}
-a{color:inherit;text-decoration:none}
-
-/* ============= SOCIAL BAR (TOP) ============= */
-.social-bar{
-  position:fixed;top:0;left:0;right:0;z-index:110;
-  height:36px;display:flex;align-items:center;justify-content:flex-end;
-  padding:0 2rem;gap:0.5rem;
-  background:rgba(0,0,0,0.85);
-  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  border-bottom:1px solid rgba(255,255,255,0.06);
-}
-.social-link{
-  display:inline-flex;align-items:center;gap:0.45rem;
-  font-family:var(--mono);font-size:11.5px;font-weight:500;
-  padding:0.3rem 0.75rem;border-radius:100px;
-  transition:background 0.2s,transform 0.15s;
-  letter-spacing:0.01em;
-}
-.social-link svg{width:14px;height:14px;flex-shrink:0}
-.social-link.github{color:var(--github);background:rgba(240,246,252,0.08);border:1px solid rgba(240,246,252,0.12)}
-.social-link.github:hover{background:rgba(240,246,252,0.16);transform:translateY(-1px)}
-.social-link.linkedin{color:#fff;background:var(--linkedin);border:1px solid rgba(10,102,194,0.4)}
-.social-link.linkedin:hover{background:#1177d1;transform:translateY(-1px)}
-.social-link.mail{color:#fff;background:linear-gradient(135deg,var(--violet),var(--pink));border:1px solid rgba(236,72,153,0.4)}
-.social-link.mail:hover{filter:brightness(1.1);transform:translateY(-1px)}
-
-/* ============= ANIMATED ORBS ============= */
-.orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:0.55;will-change:transform;transition:opacity 0.6s ease}
-.orb-1{width:560px;height:560px;background:var(--blue);top:-10%;left:-5%;animation:orb1 22s ease-in-out infinite}
-.orb-2{width:640px;height:640px;background:var(--violet);top:30%;right:-10%;animation:orb2 28s ease-in-out infinite}
-.orb-3{width:500px;height:500px;background:var(--pink);bottom:-15%;left:20%;animation:orb3 26s ease-in-out infinite}
-.orb-4{width:440px;height:440px;background:var(--violet);top:60%;left:-8%;animation:orb4 30s ease-in-out infinite;opacity:0.4}
-@keyframes orb1{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(200px,80px) scale(1.15)}66%{transform:translate(-60px,200px) scale(0.9)}}
-@keyframes orb2{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(-140px,150px) scale(1.1)}66%{transform:translate(80px,-80px) scale(0.85)}}
-@keyframes orb3{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(-100px,-120px) scale(1.2)}66%{transform:translate(180px,40px) scale(0.95)}}
-@keyframes orb4{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(120px,-100px) scale(0.95)}66%{transform:translate(-80px,120px) scale(1.1)}}
-.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,0.5) 100%)}
-.noise{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0.015;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
-
-main,nav,footer{position:relative;z-index:10}
-
-/* ============= LAYOUT ============= */
-.container{max-width:1200px;margin:0 auto;padding:0 2rem}
-.section{padding:7rem 0;position:relative}
-.section-label{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--text-muted);letter-spacing:0.02em;margin-bottom:1.2rem;display:flex;align-items:center;gap:0.6rem}
-.section-label::before{content:"";width:4px;height:4px;background:var(--text-muted);border-radius:50%}
-.section-title{font-size:clamp(2.2rem,4.5vw,3.5rem);font-weight:600;letter-spacing:-0.045em;line-height:1.05;margin-bottom:1rem;color:var(--white)}
-.section-subtitle{font-size:18px;color:var(--text-muted);max-width:560px;line-height:1.55;font-weight:400}
-
-/* ============= NAV ============= */
-nav.top{
-  position:fixed;top:36px;left:0;right:0;z-index:100;
-  backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
-  background:rgba(0,0,0,0.5);
-  border-bottom:1px solid transparent;
-  transition:border-color 0.3s,background 0.3s;
-}
-nav.top.scrolled{border-bottom-color:var(--border);background:rgba(0,0,0,0.72)}
-.nav-inner{max-width:1200px;margin:0 auto;padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between}
-.nav-logo{font-size:15px;font-weight:600;color:var(--white);display:flex;align-items:center;gap:0.55rem;letter-spacing:-0.02em}
-.nav-logo-dot{width:9px;height:9px;background:linear-gradient(135deg,var(--blue),var(--violet),var(--pink));border-radius:50%;display:inline-block;box-shadow:0 0 12px rgba(124,58,237,0.6)}
-.nav-links{display:flex;gap:2.2rem;align-items:center}
-.nav-links a{font-size:14.5px;color:var(--text-muted);font-weight:400;transition:color 0.15s;letter-spacing:-0.01em}
-.nav-links a:hover{color:var(--white)}
-.nav-cta{font-size:13.5px;font-weight:500;background:var(--white);color:var(--bg);padding:0.5rem 1rem;border-radius:100px;letter-spacing:-0.01em;transition:transform 0.15s,opacity 0.15s}
-.nav-cta:hover{transform:scale(0.97);opacity:0.9}
-
-/* ============= HERO ============= */
-.hero{min-height:100vh;display:flex;align-items:center;position:relative;padding:10rem 0 5rem}
-.availability-card{
-  display:inline-flex;align-items:center;gap:1rem;
-  padding:0.7rem 1.25rem 0.7rem 1rem;
-  border:1px solid rgba(96,165,250,0.35);
-  border-radius:100px;margin-bottom:2.5rem;
-  background:linear-gradient(135deg,rgba(96,165,250,0.12),rgba(124,58,237,0.12));
-  backdrop-filter:blur(16px);
-  animation:fadeUp 0.6s ease-out;
-  box-shadow:0 0 40px rgba(96,165,250,0.15);
-}
-.availability-pulse{
-  position:relative;width:10px;height:10px;
-  background:#10b981;border-radius:50%;flex-shrink:0;
-}
-.availability-pulse::before{
-  content:"";position:absolute;inset:-4px;border-radius:50%;
-  background:#10b981;opacity:0.4;
-  animation:pulse-ring 2s ease-out infinite;
-}
-@keyframes pulse-ring{0%{transform:scale(0.8);opacity:0.5}100%{transform:scale(2);opacity:0}}
-.availability-text{font-size:14px;font-weight:500;color:var(--white);letter-spacing:-0.01em;line-height:1.3}
-.availability-text strong{color:#a5b4fc;font-weight:600}
-.availability-text span{color:var(--text-muted);font-family:var(--mono);font-size:11.5px;display:block;margin-top:2px;letter-spacing:0.01em}
-
-.hero-title{font-size:clamp(3.2rem,9vw,7rem);font-weight:700;letter-spacing:-0.065em;line-height:0.95;color:var(--white);margin-bottom:1.8rem;animation:fadeUp 0.7s 0.1s ease-out both}
-.hero-title-gradient{
-  display:block;
-  background:linear-gradient(135deg,#fff 0%,#a5b4fc 40%,#f0abfc 70%,#fff 100%);
-  background-size:200% 200%;
-  -webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;
-  animation:gradientShift 8s ease-in-out infinite;
-}
-@keyframes gradientShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-.hero-desc{font-size:19px;color:#b8b8bd;max-width:620px;line-height:1.6;margin-bottom:2.8rem;font-weight:400;animation:fadeUp 0.7s 0.2s ease-out both}
-.hero-desc strong{color:var(--white);font-weight:500}
-.hero-cta{display:flex;gap:0.75rem;flex-wrap:wrap;animation:fadeUp 0.7s 0.3s ease-out both}
-.btn{font-family:var(--sans);font-size:14.5px;font-weight:500;padding:0.75rem 1.3rem;border-radius:100px;display:inline-flex;align-items:center;gap:0.5rem;transition:transform 0.15s,opacity 0.15s,background 0.15s,border-color 0.15s;cursor:pointer;border:1px solid transparent;letter-spacing:-0.01em}
-.btn-primary{background:var(--white);color:var(--bg)}
-.btn-primary:hover{opacity:0.9;transform:translateY(-1px)}
-.btn-secondary{background:rgba(255,255,255,0.06);color:var(--white);border-color:var(--border);backdrop-filter:blur(12px)}
-.btn-secondary:hover{border-color:rgba(255,255,255,0.3);background:rgba(255,255,255,0.12)}
-.btn-arrow{font-size:14px;transition:transform 0.2s}
-.btn:hover .btn-arrow{transform:translateX(2px)}
-@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-
-/* ============= TECH STRIP ============= */
-.tech-strip{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.5rem 0;overflow:hidden;background:rgba(255,255,255,0.02);backdrop-filter:blur(20px)}
-.tech-strip-track{display:flex;gap:4rem;animation:scroll 32s linear infinite;white-space:nowrap;width:max-content}
-.tech-strip-item{font-family:var(--mono);font-size:14px;font-weight:500;color:var(--text-muted);display:flex;align-items:center;gap:0.6rem}
-.tech-strip-item.data{color:var(--data-accent);font-weight:600}
-.tech-strip-item::after{content:"";width:3px;height:3px;background:var(--text-dim);border-radius:50%;margin-left:4rem}
-@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-/* ============= PROJECTS ============= */
-.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:3.5rem}
-.project-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:border-color 0.25s,transform 0.35s,background 0.25s;cursor:pointer;position:relative;min-height:420px;display:flex;flex-direction:column;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
-.project-card:hover{border-color:var(--border-hover);transform:translateY(-3px);background:var(--surface-2)}
-.project-image{position:relative;height:200px;overflow:hidden;background:#0a0a0a}
-.project-image img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s cubic-bezier(0.16,1,0.3,1);filter:saturate(0.9) brightness(0.8)}
-.project-card:hover .project-image img{transform:scale(1.05);filter:saturate(1) brightness(0.9)}
-.project-image::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0.1) 0%,rgba(20,20,22,0.9) 100%);pointer-events:none}
-.project-body{padding:1.5rem 1.75rem 1.75rem;display:flex;flex-direction:column;flex:1;position:relative}
-.project-arrow{position:absolute;top:-24px;right:1.75rem;z-index:3;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,0.1);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--white);font-size:16px;backdrop-filter:blur(20px);transition:background 0.2s,transform 0.25s,color 0.2s}
-.project-card:hover .project-arrow{background:var(--white);color:var(--bg);transform:rotate(-45deg)}
-.project-meta{font-family:var(--mono);font-size:12px;color:var(--text-muted);margin-bottom:0.8rem;display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap}
-.project-meta-dot{width:3px;height:3px;background:var(--text-dim);border-radius:50%}
-.project-title{font-size:1.55rem;font-weight:600;letter-spacing:-0.028em;color:var(--white);margin-bottom:0.75rem;line-height:1.2}
-.project-desc{font-size:15px;color:var(--text-muted);line-height:1.55;flex:1;margin-bottom:1.2rem;font-weight:400}
-.project-tags{display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:auto}
-.project-tag{font-family:var(--mono);font-size:11px;color:var(--text-muted);padding:0.3rem 0.7rem;border:1px solid var(--border);border-radius:100px;background:rgba(255,255,255,0.03)}
-.project-tag.data-tag{color:var(--data-accent);border-color:rgba(96,165,250,0.3);background:rgba(96,165,250,0.08)}
-.project-featured{grid-column:span 2}
-.project-featured .project-image{height:260px}
-.project-featured .project-title{font-size:2rem}
-.project-private-tag{position:absolute;top:1rem;left:1rem;z-index:4;font-family:var(--mono);font-size:10.5px;font-weight:500;color:#fff;padding:0.3rem 0.7rem;background:rgba(0,0,0,0.6);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.15);border-radius:100px;letter-spacing:0.02em}
-.project-card.private{cursor:default}
-.project-card.private:hover{transform:none;border-color:var(--border);background:var(--surface)}
-.project-card.private .project-arrow{display:none}
-
-/* ============= EXPERIENCE ============= */
-.exp-list{margin-top:3.5rem}
-.exp-item{display:grid;grid-template-columns:200px 1fr;gap:2rem;padding:2rem 0;border-bottom:1px solid var(--border);transition:padding-left 0.25s}
-.exp-item:hover{padding-left:0.75rem}
-.exp-item:last-child{border-bottom:none}
-.exp-period{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--text-muted);line-height:1.5}
-.exp-period strong{color:var(--white);font-weight:500;display:block;margin-top:0.3rem;font-size:11.5px}
-.exp-role{font-size:21px;font-weight:600;letter-spacing:-0.02em;color:var(--white);margin-bottom:0.3rem}
-.exp-company{font-family:var(--mono);font-size:13px;color:var(--text-muted);margin-bottom:0.9rem}
-.exp-company .contract{color:#a5b4fc;margin-left:0.5rem}
-.exp-description{font-size:15.5px;color:#ccc;line-height:1.65;max-width:680px}
-.exp-description ul{list-style:none;padding:0;margin-top:0.6rem}
-.exp-description li{padding-left:1.2rem;position:relative;margin-bottom:0.3rem}
-.exp-description li::before{content:"—";position:absolute;left:0;color:var(--text-dim)}
-
-/* ============= SKILLS (REDESIGNED) ============= */
-.skills-intro{margin-top:3rem;margin-bottom:2rem}
-.skills-data-hero{
-  border:1px solid rgba(96,165,250,0.25);
-  border-radius:20px;
-  padding:2.5rem 2.5rem;
-  background:linear-gradient(135deg,rgba(96,165,250,0.08),rgba(124,58,237,0.06));
-  backdrop-filter:blur(24px);
-  margin-bottom:1rem;
-  position:relative;overflow:hidden;
-}
-.skills-data-hero::before{
-  content:"";position:absolute;top:-50%;right:-10%;width:300px;height:300px;
-  background:radial-gradient(circle,rgba(96,165,250,0.15),transparent 70%);
-  pointer-events:none;
-}
-.skills-data-header{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;position:relative}
-.skills-data-icon{
-  width:44px;height:44px;border-radius:12px;
-  background:linear-gradient(135deg,var(--data-accent),var(--violet));
-  display:flex;align-items:center;justify-content:center;
-  flex-shrink:0;
-  box-shadow:0 8px 24px rgba(96,165,250,0.3);
-}
-.skills-data-icon svg{width:22px;height:22px;color:#fff}
-.skills-data-title{font-size:1.6rem;font-weight:600;letter-spacing:-0.025em;color:var(--white);line-height:1.2}
-.skills-data-subtitle{font-family:var(--mono);font-size:12px;color:var(--data-accent);margin-top:0.25rem;letter-spacing:0.02em;font-weight:500}
-.skills-data-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;position:relative;
-}
-.skills-data-col{
-  background:rgba(0,0,0,0.3);
-  border:1px solid rgba(255,255,255,0.06);
-  border-radius:12px;
-  padding:1.2rem 1.25rem;
-}
-.skills-data-col-title{
-  font-family:var(--mono);font-size:11px;color:var(--data-accent);
-  font-weight:600;letter-spacing:0.05em;text-transform:uppercase;
-  margin-bottom:0.75rem;
-}
-.skills-data-col-items{
-  font-size:13.5px;color:var(--text);line-height:1.8;
-}
-.skills-data-col-items span{
-  display:inline-block;margin-right:0.4rem;
-}
-
-.skills-secondary-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem;
-}
-.skill-cell{background:var(--surface);padding:1.6rem 1.5rem;border:1px solid var(--border);border-radius:var(--radius);transition:border-color 0.25s,transform 0.3s,background 0.25s;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-.skill-cell:hover{border-color:var(--border-hover);transform:translateY(-2px);background:var(--surface-2)}
-.skill-cell-header{display:flex;align-items:center;gap:0.6rem;margin-bottom:0.9rem}
-.skill-cell-icon{
-  width:28px;height:28px;border-radius:8px;
-  background:rgba(255,255,255,0.06);
-  border:1px solid var(--border);
-  display:flex;align-items:center;justify-content:center;flex-shrink:0;
-}
-.skill-cell-icon svg{width:14px;height:14px;color:var(--text-muted)}
-.skill-name{font-size:15.5px;font-weight:600;letter-spacing:-0.018em;color:var(--white)}
-.skill-items{font-family:var(--mono);font-size:12px;color:var(--text-muted);line-height:1.8}
-
-/* ============= EDUCATION ============= */
-.edu-featured{
-  margin-top:3.5rem;
-  border:1px solid var(--border);border-radius:20px;
-  padding:2.2rem 2.4rem;
-  background:var(--surface);backdrop-filter:blur(20px);
-  display:grid;grid-template-columns:auto 1fr auto;gap:2rem;align-items:flex-start;
-  transition:border-color 0.25s,background 0.25s;
-  margin-bottom:0.6rem;
-}
-.edu-featured:hover{border-color:var(--border-hover);background:var(--surface-2)}
-.edu-featured-years{font-family:var(--mono);font-size:13px;color:var(--text-muted);font-weight:500;white-space:nowrap;padding-top:0.25rem}
-.edu-featured-main{flex:1}
-.edu-featured-title{font-size:1.4rem;font-weight:600;color:var(--white);letter-spacing:-0.02em;margin-bottom:0.3rem;line-height:1.2}
-.edu-featured-school{font-family:var(--mono);font-size:12.5px;color:var(--text-muted);margin-bottom:1rem}
-.edu-featured-desc{font-size:14.5px;color:#c8c8cd;line-height:1.65;margin-bottom:1rem;max-width:640px}
-.edu-featured-highlights{display:flex;gap:0.4rem;flex-wrap:wrap}
-.edu-highlight{
-  font-family:var(--mono);font-size:11px;color:var(--text-muted);
-  padding:0.3rem 0.7rem;border:1px solid var(--border);border-radius:100px;
-  background:rgba(255,255,255,0.03);
-}
-.edu-highlight.data-highlight{color:var(--data-accent);border-color:rgba(96,165,250,0.3);background:rgba(96,165,250,0.08)}
-
-.edu-list{display:flex;flex-direction:column;gap:0.6rem}
-.edu-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem 1.9rem;display:grid;grid-template-columns:130px 1fr auto;gap:2rem;align-items:center;backdrop-filter:blur(20px);transition:border-color 0.25s,background 0.25s}
-.edu-item:hover{border-color:var(--border-hover);background:var(--surface-2)}
-.edu-year{font-family:var(--mono);font-size:13px;color:var(--text-muted);font-weight:500}
-.edu-title{font-size:17px;font-weight:600;color:var(--white);letter-spacing:-0.018em;margin-bottom:0.2rem}
-.edu-school{font-family:var(--mono);font-size:12.5px;color:var(--text-muted)}
-.edu-status{font-family:var(--mono);font-size:11px;font-weight:500;padding:0.35rem 0.75rem;border-radius:100px;border:1px solid var(--border);color:var(--text-muted);background:rgba(255,255,255,0.03);white-space:nowrap}
-.edu-status.active{color:#a5b4fc;border-color:rgba(165,180,252,0.3);background:rgba(124,58,237,0.1)}
-.edu-status.distinction{color:#fda4af;border-color:rgba(253,164,175,0.3);background:rgba(236,72,153,0.08)}
-
-/* ============= CERTIFICATIONS ============= */
-.certs-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3.5rem;
-}
-.cert-card{
-  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
-  padding:1.5rem 1.6rem;backdrop-filter:blur(20px);
-  transition:border-color 0.25s,background 0.25s,transform 0.3s;
-  position:relative;overflow:hidden;
-}
-.cert-card:hover{border-color:var(--border-hover);background:var(--surface-2);transform:translateY(-2px)}
-.cert-icon{
-  width:36px;height:36px;border-radius:10px;
-  background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.3);
-  display:flex;align-items:center;justify-content:center;margin-bottom:1rem;
-}
-.cert-icon svg{width:18px;height:18px;color:#a5b4fc}
-.cert-year{font-family:var(--mono);font-size:11px;color:var(--text-muted);margin-bottom:0.4rem;letter-spacing:0.02em}
-.cert-title{font-size:16px;font-weight:600;color:var(--white);letter-spacing:-0.018em;margin-bottom:0.3rem;line-height:1.3}
-.cert-issuer{font-family:var(--mono);font-size:12px;color:var(--text-muted);line-height:1.5}
-.cert-card.placeholder{opacity:0.4;border-style:dashed}
-.cert-card.placeholder .cert-icon{background:rgba(255,255,255,0.03);border-color:var(--border)}
-.cert-card.placeholder .cert-icon svg{color:var(--text-dim)}
-
-/* ============= LANGUAGES ============= */
-.lang-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:3.5rem}
-.lang-card{border:1px solid var(--border);border-radius:var(--radius);padding:1.8rem;background:var(--surface);transition:border-color 0.25s,background 0.25s,transform 0.3s;backdrop-filter:blur(20px)}
-.lang-card:hover{border-color:var(--border-hover);background:var(--surface-2);transform:translateY(-2px)}
-.lang-name{font-size:22px;font-weight:600;letter-spacing:-0.025em;color:var(--white);margin-bottom:0.35rem}
-.lang-level{font-family:var(--mono);font-size:12.5px;color:var(--text-muted);margin-bottom:1rem}
-.lang-bar{height:3px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden}
-.lang-bar-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--violet),var(--pink));border-radius:3px;width:0;transition:width 1.5s cubic-bezier(0.16,1,0.3,1)}
-
-/* ============= CONTACT ============= */
-.contact{padding:9rem 0;border-top:1px solid var(--border);position:relative}
-.contact-inner{text-align:center;max-width:720px;margin:0 auto}
-.contact-title{font-size:clamp(2.5rem,6vw,5rem);font-weight:600;letter-spacing:-0.055em;line-height:1;color:var(--white);margin-bottom:1.5rem}
-.contact-title .gradient-text{background:linear-gradient(135deg,var(--data-accent),var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.contact-desc{font-size:18.5px;color:var(--text-muted);line-height:1.55;margin-bottom:3rem;font-weight:400}
-.contact-links{display:flex;gap:0.75rem;flex-wrap:wrap;justify-content:center}
-
-/* ============= FOOTER ============= */
-footer{border-top:1px solid var(--border);padding:2rem 0;backdrop-filter:blur(20px);background:rgba(0,0,0,0.3)}
-.footer-inner{max-width:1200px;margin:0 auto;padding:0 2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
-.footer-left{font-family:var(--mono);font-size:12px;color:var(--text-muted);display:flex;align-items:center;gap:0.5rem}
-.footer-right{font-family:var(--mono);font-size:12px;color:var(--text-dim)}
-
-/* ============= RESPONSIVE ============= */
-@media(max-width:900px){
-  .projects-grid{grid-template-columns:1fr}
-  .project-featured{grid-column:auto}
-  .skills-data-grid{grid-template-columns:1fr}
-  .skills-secondary-grid{grid-template-columns:repeat(2,1fr)}
-  .certs-grid{grid-template-columns:repeat(2,1fr)}
-  .lang-grid{grid-template-columns:repeat(2,1fr)}
-  .exp-item{grid-template-columns:1fr;gap:0.5rem}
-  .edu-item{grid-template-columns:1fr;gap:0.75rem}
-  .edu-featured{grid-template-columns:1fr;gap:1rem}
-  .edu-status{justify-self:start}
-  .nav-links{display:none}
-  .section{padding:5rem 0}
-  .hero{min-height:85vh;padding:8rem 0 3rem}
-  .orb{filter:blur(70px);opacity:0.45}
-  .social-bar{padding:0 1rem}
-  .social-link span.label{display:none}
-  .social-link{padding:0.35rem 0.6rem}
-}
-@media(max-width:560px){
-  .container{padding:0 1.25rem}
-  .nav-inner{padding:0 1.25rem}
-  .footer-inner{padding:0 1.25rem;flex-direction:column;text-align:center}
-  .skills-secondary-grid{grid-template-columns:1fr}
-  .certs-grid{grid-template-columns:1fr}
-  .lang-grid{grid-template-columns:1fr}
-  .skills-data-hero{padding:1.5rem 1.3rem}
-  .orb-1,.orb-4{width:320px;height:320px}
-  .orb-2,.orb-3{width:400px;height:400px}
-  .availability-card{gap:0.75rem;padding:0.6rem 1rem 0.6rem 0.9rem}
-  .availability-text{font-size:12.5px}
-}
-</style>
+<meta property="og:title" content="Hani Slimani, alternance data">
+<meta property="og:description" content="Étudiant en M1 MIAGE à Université Paris Cité. Quatre projets à essayer directement dans la page.">
+<meta property="og:image" content="https://hanislimani.github.io/images/partage.jpg">
+<meta property="og:url" content="https://hanislimani.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="vendor/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+  // la 3D est-elle possible ici ? on le sait avant d'afficher, pour ne pas montrer le nom deux fois
+  (function () {
+    var ok = false;
+    try { ok = !!document.createElement("canvas").getContext("webgl2"); } catch (e) {}
+    document.documentElement.classList.add(ok ? "avec-3d" : "sans-3d");
+  })();
+</script>
 </head>
 <body>
 
-<!-- Animated colored orbs background -->
-<div class="orbs">
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-  <div class="orb orb-4"></div>
-</div>
-<div class="vignette"></div>
-<div class="noise"></div>
+<canvas id="nuit" aria-hidden="true"></canvas>
+<div id="etiquettes" aria-hidden="true"></div>
 
-<!-- SOCIAL BAR (always visible, top) -->
-<div class="social-bar">
-  <a href="https://github.com/HaniSlimani" target="_blank" rel="noopener" class="social-link github" aria-label="GitHub">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.4.5 0 5.9 0 12.5c0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.6.1-3.3 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 3 .1 3.3.8.8 1.3 1.9 1.3 3.2 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.3v3.4c0 .3.2.7.8.6A12 12 0 0 0 24 12.5c0-6.6-5.4-12-12-12z"/></svg>
-    <span class="label">GitHub</span>
-  </a>
-  <a href="https://linkedin.com/in/hani-slimani" target="_blank" rel="noopener" class="social-link linkedin" aria-label="LinkedIn">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM8.34 18.34H5.67V9.67h2.67v8.67zM7 8.5a1.55 1.55 0 1 1 0-3.1 1.55 1.55 0 0 1 0 3.1zm11.34 9.84h-2.67v-4.5c0-1.07-.02-2.45-1.5-2.45s-1.72 1.17-1.72 2.37v4.58h-2.67V9.67h2.56v1.18h.04c.36-.67 1.22-1.38 2.52-1.38 2.7 0 3.2 1.77 3.2 4.08v4.79z"/></svg>
-    <span class="label">LinkedIn</span>
-  </a>
-  <a href="mailto:haniislimani@gmail.com" class="social-link mail" aria-label="Email">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-    <span class="label">Email</span>
-  </a>
-</div>
+<a class="evitement" href="#zhflix" data-t="evitement">Aller aux projets</a>
 
-<nav class="top" id="nav">
-  <div class="nav-inner">
-    <a href="#" class="nav-logo"><span class="nav-logo-dot"></span>Hani Slimani</a>
-    <div class="nav-links">
-      <a href="#projects">Projets</a>
-      <a href="#experience">Parcours</a>
-      <a href="#skills">Compétences</a>
-      <a href="#education">Formation</a>
-      <a href="#contact" class="nav-cta">Me contacter</a>
-    </div>
+<header class="haut">
+  <a class="marque" href="#accueil">Hani Slimani</a>
+  <nav aria-label="Sections" data-t-aria="nav">
+    <a href="#zhflix" data-t="nav-projets">Projets</a>
+    <a href="#parcours" data-t="nav-parcours">Parcours</a>
+    <a href="#contact" data-t="nav-contact">Contact</a>
+  </nav>
+  <div class="reglages">
+    <button type="button" id="bouton-langue" lang="en" aria-label="Read this site in English">EN</button>
+    <button type="button" id="bouton-palette" aria-haspopup="dialog"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m12.8 12.8 4.7 4.7"/></svg><span data-t="chercher">Chercher</span> <kbd>Ctrl K</kbd></button>
   </div>
-</nav>
+</header>
+
+<nav class="veille" id="veille" aria-label="Étapes de la page" data-t-aria="veille"></nav>
 
 <main>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="container">
-    <div class="availability-card">
-      <span class="availability-pulse"></span>
-      <div class="availability-text">
-        <strong>Disponible en alternance — 2 ans · Septembre 2026</strong>
-        <span>Data Science · Cybersécurité · DevOps · Île-de-France</span>
+<section class="acte" id="accueil" data-nom="Hani Slimani">
+  <div class="ecran ouverture" data-pose="nom">
+    <div class="texte">
+      <h1>Hani Slimani</h1>
+      <p class="accroche" data-t="accroche">Je cherche une alternance en data en <span class="uni">Île-de-France</span>, dès maintenant.</p>
+      <p data-t="intro">Étudiant en M1 MIAGE à Université Paris Cité. Contrat d'apprentissage avec le CFA numiA, jusqu'à la fin du M2.</p>
+      <p class="actions">
+        <a class="bouton plein" href="mailto:haniislimani@gmail.com" data-t="ecrire">M'écrire</a>
+        <button type="button" class="bouton" id="ouvrir-bref" aria-haspopup="dialog" data-t="bref">L'essentiel en 30 secondes</button>
+      </p>
+    </div>
+    <p class="descendre"><span data-t="descendre">Descendez : ces lumières vont dessiner mes projets</span></p>
+  </div>
+</section>
+
+<section class="acte" id="zhflix" data-nom="ZHFlix">
+  <div class="ecran" data-pose="films">
+    <div class="texte">
+      <h2 data-t="films-titre">1 271 films, une étoile chacun</h2>
+      <p data-t="films-texte">ZHFlix est un site de films avec recherche et recommandations, réalisé en binôme pendant ma licence à Sorbonne Université. Un modèle de langue y lit chaque histoire et la transforme en 384 nombres.</p>
+      <p data-t="films-ciel">Ici, chaque étoile est dessinée avec les nombres de son film. Deux histoires qui se ressemblent sont voisines dans le ciel.</p>
+      <p><a class="lien-code" href="https://github.com/HaniSlimani/zhflix" data-t="code-zhflix">Code de ZHFlix</a></p>
+    </div>
+  </div>
+  <div class="ecran outil droite" data-pose="films-pres">
+    <div class="panneau" id="demo-films">
+      <h3 data-t="films-essai">Trouvez votre prochain film</h3>
+      <div class="onglets" role="group" aria-label="Point de départ" data-t-aria="point-depart">
+        <button type="button" data-mode="films" aria-pressed="true" data-t="par-films">Partir de films</button>
+        <button type="button" data-mode="histoire" aria-pressed="false" data-t="par-histoire">Partir d'une histoire</button>
+      </div>
+      <div class="depart" id="depart-films">
+        <div class="recherche">
+          <label class="invisible" for="film" data-t="cherchez-film">Un film que vous aimez</label>
+          <input id="film" type="text" role="combobox" aria-expanded="false" aria-controls="films-proposes" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Un film que vous aimez : Inception, Amélie…" data-t-placeholder="exemple-film">
+          <ul class="propositions" id="films-proposes" role="listbox" aria-label="Films" hidden></ul>
+        </div>
+        <ul class="choisis" id="choisis" aria-label="Films choisis" data-t-aria="films-choisis"></ul>
+      </div>
+      <div class="depart" id="depart-histoire" hidden>
+        <div class="onglets petits" id="histoires" role="group" aria-label="Exemples d'histoires" data-t-aria="exemples-histoires"></div>
+        <form class="ma-histoire" id="ma-histoire">
+          <label class="invisible" for="histoire" data-t="votre-histoire">Votre histoire, en anglais</label>
+          <input id="histoire" type="text" autocomplete="off" maxlength="300" lang="en" placeholder="Ou la vôtre, en anglais : a chef opens a food truck" data-t-placeholder="exemple-histoire">
+          <button type="submit" class="bouton plein" data-t="chercher">Chercher</button>
+        </form>
+        <p class="note" id="etat-modele" role="status" data-t="modele-note">Pour votre propre phrase, le modèle de ZHFlix tourne dans la page : 38 Mo à télécharger la première fois. Il ne comprend que l'anglais.</p>
+      </div>
+      <ol class="voisins" id="voisins" aria-label="Films les plus proches" data-t-aria="voisins"></ol>
+      <p class="note" id="aucun-film" hidden data-t="aucun-film">Choisissez au moins un film, dans la recherche ou dans le ciel.</p>
+      <div class="reglage-titre" id="reglage-titre">
+        <label><input type="checkbox" id="titre-compte" checked> <span data-t="titre-compte">Compter le titre trois fois, comme dans ZHFlix</span></label>
+        <p class="note" data-t="titre-note">Décochez : sans le titre, les 10 premiers voisins d'un film ont plus de genres en commun avec lui (53 % au lieu de 43 %), et moins de noms qui se ressemblent (8 % au lieu de 14 %).</p>
       </div>
     </div>
-    <h1 class="hero-title">
-      Hani Slimani
-      <span class="hero-title-gradient">Data · Systèmes · Sécurité</span>
-    </h1>
-    <p class="hero-desc">
-      Étudiant en <strong>L3 Informatique</strong> à Sorbonne Université, je me spécialise en <strong>Data Science</strong>, <strong>systèmes bas niveau</strong> et <strong>cryptographie</strong>. Je construis des outils — émulateurs, cryptanalyseurs, simulateurs — pour comprendre comment ils fonctionnent en profondeur.
-    </p>
-    <div class="hero-cta">
-      <a href="#projects" class="btn btn-primary">Voir les projets <span class="btn-arrow">→</span></a>
-      <a href="#contact" class="btn btn-secondary">Me contacter</a>
+  </div>
+  <div class="ecran outil gauche" data-pose="services" id="services">
+    <div class="panneau large" id="demo-services">
+      <h3 data-t="services-titre">Derrière un clic, six services</h3>
+      <p data-t="services-texte">Choisissez une action et suivez-la étape par étape, avec la requête ou la ligne de code du projet.</p>
+      <div class="onglets" role="group" aria-label="Action à suivre" data-t-aria="action-suivre">
+        <button type="button" data-action="chercher" aria-pressed="true" data-t="a-chercher">Chercher un film</button>
+        <button type="button" data-action="favori" aria-pressed="false" data-t="a-favori">Ajouter un favori</button>
+        <button type="button" data-action="reco" aria-pressed="false" data-t="a-reco">Recevoir des recommandations</button>
+      </div>
+      <div class="plan" id="plan" aria-hidden="true"></div>
+      <p class="fil" id="fil"></p>
+      <ol class="etapes" id="etapes"></ol>
+      <dl class="faits">
+        <div><dt data-t="f-films">Films</dt><dd data-t="films-nombre">Plus de 800 000 titres accessibles</dd></div>
+        <div><dt>Docker</dt><dd data-t="films-docker">8 conteneurs : les six du plan, ZooKeeper et Kafka UI</dd></div>
+        <div><dt>Kubernetes</dt><dd data-t="films-kub">2 à 6 copies de l'API selon la charge</dd></div>
+        <div><dt>GitLab CI</dt><dd data-t="films-ci">11 tâches, des tests au déploiement</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<!-- TECH STRIP -->
-<div class="tech-strip">
-  <div class="tech-strip-track">
-    <span class="tech-strip-item data">Python</span><span class="tech-strip-item data">Pandas</span><span class="tech-strip-item data">NumPy</span><span class="tech-strip-item data">Scikit-learn</span><span class="tech-strip-item data">SQL</span><span class="tech-strip-item">Java</span><span class="tech-strip-item">C</span><span class="tech-strip-item">OCaml</span><span class="tech-strip-item">Linux</span><span class="tech-strip-item">Docker</span><span class="tech-strip-item">Git</span><span class="tech-strip-item">Kubernetes</span>
-    <span class="tech-strip-item data">Python</span><span class="tech-strip-item data">Pandas</span><span class="tech-strip-item data">NumPy</span><span class="tech-strip-item data">Scikit-learn</span><span class="tech-strip-item data">SQL</span><span class="tech-strip-item">Java</span><span class="tech-strip-item">C</span><span class="tech-strip-item">OCaml</span><span class="tech-strip-item">Linux</span><span class="tech-strip-item">Docker</span><span class="tech-strip-item">Git</span><span class="tech-strip-item">Kubernetes</span>
+<section class="acte" id="fraude" data-nom="Fraude" data-nom-en="Fraud">
+  <div class="ecran" data-pose="paiements">
+    <div class="texte">
+      <h2 data-t="fraude-titre">95 fraudes cachées dans une carte</h2>
+      <p id="texte-fraude" data-t="fraude-texte">Cette carte est faite de 56 746 paiements réels, un point chacun. Le modèle les passe au crible : chaque fraude trouvée s'allume en rouge, et plus il en est sûr, plus elle sort de la carte.</p>
+      <p data-t="fraude-anonyme">Pour protéger les clients, 28 des 30 variables sont anonymisées. Le modèle ne voit que des nombres, il ne sait rien des personnes.</p>
+      <p><a class="lien-code" href="https://github.com/HaniSlimani/fraud-detection" data-t="code-fraude">Code de fraud-detection</a></p>
+    </div>
   </div>
-</div>
-
-<!-- PROJECTS -->
-<section class="section" id="projects">
-  <div class="container">
-    <div class="section-label">Projets sélectionnés</div>
-    <h2 class="section-title">Construire pour comprendre</h2>
-    <p class="section-subtitle">De la modélisation de dynamiques de population à l'émulation de processeur. Code disponible sur GitHub.</p>
-
-    <div class="projects-grid">
-      <!-- FEATURED 1 : Predator-Prey (pushed up for Data focus) -->
-      <a href="https://github.com/HaniSlimani/predator-prey-simulation" target="_blank" rel="noopener" class="project-card project-featured">
-        <div class="project-image">
-          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1400&q=80" alt="Data simulation" loading="lazy">
-        </div>
-        <div class="project-body">
-          <div class="project-arrow">→</div>
-          <div class="project-meta"><span>Python</span><span class="project-meta-dot"></span><span>Modélisation</span><span class="project-meta-dot"></span><span>2024</span></div>
-          <div class="project-title">Predator-Prey Simulation</div>
-          <div class="project-desc">Modélisation d'écosystème via automate cellulaire et équations de Lotka-Volterra. Analyse paramétrique systématique, visualisation de populations et exploration des équilibres dynamiques.</div>
-          <div class="project-tags">
-            <span class="project-tag data-tag">Python</span><span class="project-tag data-tag">Modélisation</span><span class="project-tag data-tag">Analyse numérique</span><span class="project-tag">Pygame</span>
-          </div>
-        </div>
-      </a>
-
-      <!-- FEATURED 2 : CPU Emulator -->
-      <a href="https://github.com/HaniSlimani/cpu-emulator" target="_blank" rel="noopener" class="project-card project-featured">
-        <div class="project-image">
-          <img src="https://images.unsplash.com/photo-1555664424-778a1e5e1b48?w=1400&q=80" alt="CPU architecture" loading="lazy">
-        </div>
-        <div class="project-body">
-          <div class="project-arrow">→</div>
-          <div class="project-meta"><span>Java</span><span class="project-meta-dot"></span><span>Architecture</span><span class="project-meta-dot"></span><span>2025</span></div>
-          <div class="project-title">CPU Emulator</div>
-          <div class="project-desc">Émulateur de processeur complet écrit en Java. Cycle fetch-decode-execute, registres, mémoire, pile, ALU et instructions de saut. Exécute du code machine personnalisé via une table d'opcodes.</div>
-          <div class="project-tags">
-            <span class="project-tag">Java</span><span class="project-tag">JUnit</span><span class="project-tag">Maven</span><span class="project-tag">Low-level</span>
-          </div>
-        </div>
-      </a>
-
-      <a href="https://github.com/HaniSlimani/vigenere-codebreaker" target="_blank" rel="noopener" class="project-card">
-        <div class="project-image">
-          <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=900&q=80" alt="Statistical analysis" loading="lazy">
-        </div>
-        <div class="project-body">
-          <div class="project-arrow">→</div>
-          <div class="project-meta"><span>Python</span><span class="project-meta-dot"></span><span>2025</span></div>
-          <div class="project-title">Vigenère Codebreaker</div>
-          <div class="project-desc">Cryptanalyse automatique du chiffre de Vigenère par analyse statistique — indice de coïncidence, corrélations fréquentielles.</div>
-          <div class="project-tags"><span class="project-tag data-tag">Statistiques</span><span class="project-tag">Cryptanalyse</span></div>
-        </div>
-      </a>
-
-      <a href="https://github.com/HaniSlimani/cipher-breaker" target="_blank" rel="noopener" class="project-card">
-        <div class="project-image">
-          <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=900&q=80" alt="Cryptography" loading="lazy">
-        </div>
-        <div class="project-body">
-          <div class="project-arrow">→</div>
-          <div class="project-meta"><span>Python</span><span class="project-meta-dot"></span><span>2025</span></div>
-          <div class="project-title">Cipher Breaker</div>
-          <div class="project-desc">Cryptanalyse de chiffrements mono-alphabétiques par hill climbing sur les fréquences de tétragrammes français.</div>
-          <div class="project-tags"><span class="project-tag data-tag">Optimisation</span><span class="project-tag">Cryptographie</span></div>
-        </div>
-      </a>
-
-      <a href="https://github.com/HaniSlimani/pinboard-vector-studio" target="_blank" rel="noopener" class="project-card">
-        <div class="project-image">
-          <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=900&q=80" alt="Vector design" loading="lazy">
-        </div>
-        <div class="project-body">
-          <div class="project-arrow">→</div>
-          <div class="project-meta"><span>Java</span><span class="project-meta-dot"></span><span>JavaFX</span><span class="project-meta-dot"></span><span>2025</span></div>
-          <div class="project-title">PinBoard — Éditeur Vectoriel</div>
-          <div class="project-desc">Éditeur graphique vectoriel. Architecture OOP avec design patterns Stratégie, Commande, Composite. Undo/redo illimité, copier-coller multi-fenêtres.</div>
-          <div class="project-tags"><span class="project-tag">Java</span><span class="project-tag">JavaFX</span><span class="project-tag">Design Patterns</span></div>
-        </div>
-      </a>
-
-      <div class="project-card private">
-        <div class="project-image">
-          <span class="project-private-tag">Projet privé</span>
-          <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=900&q=80" alt="Pharmacy management" loading="lazy">
-        </div>
-        <div class="project-body">
-          <div class="project-meta"><span>WinDev</span><span class="project-meta-dot"></span><span>HFSQL</span><span class="project-meta-dot"></span><span>2023</span></div>
-          <div class="project-title">Application Pharmacie</div>
-          <div class="project-desc">Logiciel de gestion complet pour pharmacie : caisse, stock, fichier clients, reporting. Développé en WinDev avec base HFSQL.</div>
-          <div class="project-tags"><span class="project-tag">WinDev</span><span class="project-tag data-tag">SQL</span><span class="project-tag">Gestion</span></div>
-        </div>
+  <div class="ecran outil gauche" data-pose="paiements-pres">
+    <div class="panneau" id="demo-fraude">
+      <h3 data-t="fraude-essai">À partir de quand <span class="nb">faut-il</span> donner l'alerte ?</h3>
+      <label class="reglette" for="seuil"><span data-t="seuil">Seuil d'alerte</span> <output id="valeur-seuil" for="seuil">50 %</output></label>
+      <input id="seuil" type="range" min="-6.9" max="13.9" step="0.05" value="0">
+      <div class="compteurs">
+        <p class="rouge"><strong id="attrapees">75</strong> <span data-t="c-attrapees">fraudes attrapées sur 95</span></p>
+        <p class="bleu"><strong id="ratees">20</strong> <span data-t="c-ratees">fraudes ratées</span></p>
+        <p class="or"><strong id="fausses">29</strong> <span data-t="c-fausses">fausses alertes</span></p>
       </div>
+      <button type="button" class="bouton" id="relancer" data-t="relancer">Relancer l'analyse</button>
+      <p class="note" data-t="fraude-note">Baissez le seuil : on attrape plus de fraudes, et on dérange plus de clients pour rien. En vrai, il se choisit sur d'autres données que celles-ci.</p>
+      <dl class="faits">
+        <div><dt data-t="f-donnees">Données</dt><dd data-t="fraude-donnees">284 807 paiements réels par carte, dont 0,17 % de fraudes</dd></div>
+        <div><dt data-t="f-modele">Modèle</dt><dd data-t="fraude-modele">XGBoost, le meilleur des quatre comparés (<span class="nb">PR-AUC</span> de 0,81)</dd></div>
+        <div><dt data-t="f-piege">Piège évité</dt><dd data-t="fraude-piege">Doublons retirés avant le découpage, fraudes synthétiques ajoutées à l'entraînement seulement</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<!-- EXPERIENCE (from LinkedIn) -->
-<section class="section" id="experience">
-  <div class="container">
-    <div class="section-label">Expérience professionnelle</div>
-    <h2 class="section-title">Parcours</h2>
-
-    <div class="exp-list">
-      <div class="exp-item">
-        <div class="exp-period">Oct. 2024<br>— Aujourd'hui<strong>1 an 7 mois</strong></div>
-        <div>
-          <div class="exp-role">Représentant de marque</div>
-          <div class="exp-company">Nestlé Nespresso SA<span class="contract">· CDI temps partiel</span> · Île-de-France</div>
-          <div class="exp-description">
-            Animation de stands et promotion des gammes de produits Nespresso en Île-de-France. Conseil client personnalisé et techniques de vente en face-à-face. Gestion autonome des stands et adaptation aux différents environnements de vente.
-          </div>
-        </div>
+<section class="acte" id="immo" data-nom="immo-idf">
+  <div class="ecran" data-pose="ville">
+    <div class="texte">
+      <h2 data-t="immo-titre">219 677 ventes allument la ville</h2>
+      <p id="texte-immo" data-t="immo-texte">Un point pour deux logements vendus en Île-de-France en 2024 et 2025, posé au hasard dans les rues de sa commune. Plus le mètre carré est cher, plus la lumière est blanche.</p>
+      <p data-t="immo-chaine">Tout part des fichiers publics : 868 955 lignes brutes, nettoyées en SQL, contrôlées, puis résumées par commune.</p>
+      <p><a class="lien-code" href="https://github.com/HaniSlimani/immo-idf" data-t="code-immo">Code d'immo-idf</a></p>
+    </div>
+  </div>
+  <div class="ecran outil droite" data-pose="ville-pres">
+    <div class="panneau" id="demo-ville">
+      <h3 data-t="ville-essai">Où peut-on acheter ?</h3>
+      <div class="onglets" role="group" aria-label="Point de départ" data-t-aria="point-depart">
+        <button type="button" data-depart="budget" aria-pressed="true" data-t="par-budget">Un budget</button>
+        <button type="button" data-depart="commune" aria-pressed="false" data-t="par-commune">Une commune</button>
       </div>
-
-      <div class="exp-item">
-        <div class="exp-period">Sept. 2023<br>— Aujourd'hui<strong>2 ans 8 mois</strong></div>
-        <div>
-          <div class="exp-role">Étudiant en informatique</div>
-          <div class="exp-company">Sorbonne Université · Paris</div>
-          <div class="exp-description">
-            Formation approfondie en informatique : développement, systèmes, réseaux, bases de données, data science et cybersécurité. Projets académiques réalisés seul ou en équipe autour de problématiques techniques concrètes.
-          </div>
-        </div>
+      <div class="recherche" id="par-commune" hidden>
+        <label class="invisible" for="commune" data-t="cherchez">Cherchez votre commune</label>
+        <input id="commune" type="text" role="combobox" aria-expanded="false" aria-controls="propositions" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Montreuil, Paris 13e…" data-t-placeholder="exemple-commune">
+        <ul class="propositions" id="propositions" role="listbox" aria-label="Communes" data-t-aria="communes" hidden></ul>
       </div>
-
-      <div class="exp-item">
-        <div class="exp-period">Déc. 2024<br>— Déc. 2025<strong>1 an 1 mois</strong></div>
-        <div>
-          <div class="exp-role">Employé commercial</div>
-          <div class="exp-company">Auchan Retail<span class="contract">· CDI temps partiel</span> · Le Kremlin-Bicêtre</div>
-          <div class="exp-description">
-            Gestion du rayon poissonnerie : réassort, rotation des produits et contrôle qualité. Préparation et valorisation des produits de la mer. Respect strict des normes d'hygiène et des procédures d'ouverture/fermeture. Poste exercé en parallèle des études avec horaires intensifs le week-end.
-          </div>
-        </div>
+      <div class="curseurs" id="par-budget">
+        <label class="reglette" for="budget"><span data-t="budget">Budget</span> <output id="valeur-budget" for="budget">200 000 €</output></label>
+        <input id="budget" type="range" min="50000" max="1000000" step="5000" value="200000">
+        <label class="reglette" for="surface"><span data-t="surface">Surface</span> <output id="valeur-surface" for="surface">50 m²</output></label>
+        <input id="surface" type="range" min="15" max="150" step="1" value="50">
       </div>
+      <fieldset class="choix-type">
+        <legend class="invisible" data-t="type-bien">Type de bien</legend>
+        <label><input type="radio" name="type" value="Appartement" checked><span data-t="appartements">Appartements</span></label>
+        <label><input type="radio" name="type" value="Maison"><span data-t="maisons">Maisons</span></label>
+      </fieldset>
+      <div class="lecture" id="lecture" aria-live="polite"></div>
+      <dl class="faits">
+        <div><dt data-t="f-outils">Outils</dt><dd data-t="immo-outils">Python, DuckDB, SQL, modèle en étoile, Power BI</dd></div>
+        <div><dt data-t="f-controles">Contrôles</dt><dd data-t="immo-controles">8 contrôles qualité, et rien n'est exporté si un seul échoue ; 23 tests</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="ecran outil gauche" data-pose="sql" id="sql">
+    <div class="panneau large" id="demo-sql">
+      <h3 data-t="sql-titre">Interrogez la base vous-même</h3>
+      <div class="onglets petits" id="exemples" role="group" aria-label="Exemples de requêtes" data-t-aria="exemples"></div>
+      <label class="invisible" for="requete" data-t="votre-requete">Votre requête SQL</label>
+      <textarea id="requete" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <div class="barre-sql">
+        <button type="button" class="bouton plein" id="executer" data-t="executer">Exécuter</button>
+        <span id="etat-sql" role="status"></span>
+      </div>
+      <div class="resultat" id="resultat" tabindex="0" role="region" aria-label="Résultat de la requête" data-t-aria="resultat"></div>
+      <details class="tables">
+        <summary data-t="tables">Tables et colonnes</summary>
+        <div id="schema"></div>
+      </details>
     </div>
   </div>
 </section>
 
-<!-- SKILLS (REDESIGNED - Data first) -->
-<section class="section" id="skills">
-  <div class="container">
-    <div class="section-label">Stack technique</div>
-    <h2 class="section-title">Compétences</h2>
-    <p class="section-subtitle">Socle orienté Data Science, complété par des fondations solides en systèmes, réseaux et sécurité.</p>
-
-    <!-- DATA SCIENCE HERO -->
-    <div class="skills-intro">
-      <div class="skills-data-hero">
-        <div class="skills-data-header">
-          <div class="skills-data-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16l4-6 4 3 5-8"/></svg>
-          </div>
-          <div>
-            <div class="skills-data-title">Data Science &amp; Machine Learning</div>
-            <div class="skills-data-subtitle">CORE FOCUS</div>
-          </div>
-        </div>
-        <div class="skills-data-grid">
-          <div class="skills-data-col">
-            <div class="skills-data-col-title">Langages &amp; Stack</div>
-            <div class="skills-data-col-items">
-              <span>Python</span>·<span>SQL</span>·<span>R</span>·<span>Jupyter</span>·<span>Git</span>
-            </div>
-          </div>
-          <div class="skills-data-col">
-            <div class="skills-data-col-title">Librairies</div>
-            <div class="skills-data-col-items">
-              <span>Pandas</span>·<span>NumPy</span>·<span>Scikit-learn</span>·<span>Matplotlib</span>·<span>Seaborn</span>
-            </div>
-          </div>
-          <div class="skills-data-col">
-            <div class="skills-data-col-title">Méthodes</div>
-            <div class="skills-data-col-items">
-              <span>Statistiques</span>·<span>ML supervisé</span>·<span>Clustering</span>·<span>Data Viz</span>·<span>Feature Engineering</span>
-            </div>
-          </div>
-        </div>
-      </div>
+<section class="acte" id="remuneration" data-nom="Rémunération" data-nom-en="Pay">
+  <div class="ecran" data-pose="terre">
+    <div class="texte">
+      <h2 data-t="paie-titre">3 % à Paris, combien à Tokyo ?</h2>
+      <p data-t="paie-texte">Une campagne annuelle d'augmentations dans cinq pays, pour une banque imaginaire. Les salariés sont inventés, les taux de change et l'inflation sont réels.</p>
+      <p><a class="lien-code" href="https://github.com/HaniSlimani/revue-remuneration" data-t="code-paie">Code de revue-remuneration</a></p>
     </div>
-
-    <!-- SECONDARY SKILL CELLS -->
-    <div class="skills-secondary-grid">
-      <div class="skill-cell">
-        <div class="skill-cell-header">
-          <div class="skill-cell-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>
-          </div>
-          <div class="skill-name">Développement</div>
-        </div>
-        <div class="skill-items">Java · Python<br>C · OCaml · JavaScript<br>POO · Design Patterns<br>JUnit · Maven</div>
-      </div>
-
-      <div class="skill-cell">
-        <div class="skill-cell-header">
-          <div class="skill-cell-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-          </div>
-          <div class="skill-name">Systèmes &amp; Linux</div>
-        </div>
-        <div class="skill-items">Linux · Ubuntu<br>Shell · Bash<br>Administration<br>Systèmes d'exploitation</div>
-      </div>
-
-      <div class="skill-cell">
-        <div class="skill-cell-header">
-          <div class="skill-cell-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          </div>
-          <div class="skill-name">Réseaux</div>
-        </div>
-        <div class="skill-items">TCP/IP · DNS · SSH<br>Wireshark<br>Configuration réseau<br>Protocoles</div>
-      </div>
-
-      <div class="skill-cell">
-        <div class="skill-cell-header">
-          <div class="skill-cell-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </div>
-          <div class="skill-name">Cybersécurité</div>
-        </div>
-        <div class="skill-items">Cryptographie · Cryptanalyse<br>CTF · Pentesting<br>Sécurité des systèmes<br>Analyse de vulnérabilités</div>
-      </div>
-
-      <div class="skill-cell">
-        <div class="skill-cell-header">
-          <div class="skill-cell-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-          </div>
-          <div class="skill-name">DevOps</div>
-        </div>
-        <div class="skill-items">Docker · Kubernetes<br>Jenkins · CI/CD<br>Git · GitHub Actions<br>Infrastructure as Code</div>
-      </div>
-
-      <div class="skill-cell">
-        <div class="skill-cell-header">
-          <div class="skill-cell-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-          </div>
-          <div class="skill-name">Bases de données</div>
-        </div>
-        <div class="skill-items">SQL · MySQL<br>PostgreSQL · HFSQL<br>Modélisation<br>Requêtes complexes</div>
-      </div>
+  </div>
+  <div class="ecran outil droite" data-pose="terre-pres">
+    <div class="panneau" id="demo-paie">
+      <h3 data-t="paie-essai">Le même pouvoir d'achat, ailleurs</h3>
+      <div class="onglets" id="pays" role="group" aria-label="Pays de départ" data-t-aria="paie-pays"></div>
+      <label class="reglette" for="hausse"><span data-t="paie-hausse">Augmentation</span> <output id="valeur-hausse" for="hausse">3,0 %</output></label>
+      <input id="hausse" type="range" min="0" max="8" step="0.1" value="3">
+      <div class="barres" id="barres-paie"></div>
+      <p class="conclusion" id="conclusion-paie" aria-live="polite"></p>
+      <p class="note" data-t="paie-note">Prévisions d'inflation 2027 du FMI, octobre 2026.</p>
+      <dl class="faits">
+        <div><dt data-t="f-outils">Outils</dt><dd data-t="paie-outils">Excel, Power Query, Python, Power BI</dd></div>
+        <div><dt data-t="f-controles">Contrôles</dt><dd data-t="paie-controles">Trois extractions fusionnées, 110 anomalies repérées sur 2 057 lignes ; 60 tests</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<!-- EDUCATION -->
-<section class="section" id="education">
-  <div class="container">
-    <div class="section-label">Formation</div>
-    <h2 class="section-title">Parcours académique</h2>
-    <p class="section-subtitle">Formation scientifique rigoureuse, du baccalauréat mathématiques à la licence d'informatique.</p>
-
-    <!-- FEATURED : Licence (fusionnée) -->
-    <div class="edu-featured">
-      <div class="edu-featured-years">2023 — 2026</div>
-      <div class="edu-featured-main">
-        <div class="edu-featured-title">Licence Informatique</div>
-        <div class="edu-featured-school">Sorbonne Université · Faculté des Sciences · Paris</div>
-        <div class="edu-featured-desc">
-          Cursus complet en trois ans couvrant les fondations et l'ingénierie logicielle : algorithmique, programmation objet et fonctionnelle, architecture des ordinateurs, systèmes d'exploitation, réseaux, bases de données, et initiation à la data science et à l'apprentissage automatique. Projets pratiques encadrés en Java, Python, C et OCaml.
-        </div>
-        <div class="edu-featured-highlights">
-          <span class="edu-highlight data-highlight">Algorithmique</span>
-          <span class="edu-highlight data-highlight">Statistiques</span>
-          <span class="edu-highlight data-highlight">Data &amp; ML</span>
-          <span class="edu-highlight">Systèmes</span>
-          <span class="edu-highlight">Réseaux</span>
-          <span class="edu-highlight">Bases de données</span>
-          <span class="edu-highlight">Cryptographie</span>
-        </div>
-      </div>
-      <span class="edu-status active">L3 en cours</span>
+<section class="acte" id="licence" data-nom="Licence" data-nom-en="Bachelor's">
+  <div class="ecran" data-pose="pre" id="loups">
+    <div class="texte">
+      <h2 data-t="loups-titre">Des loups dans la prairie</h2>
+      <p data-t="loups-texte">En licence, j'ai programmé un pré où des moutons errent et se multiplient. Les loups chassent, et meurent de faim s'ils ne trouvent rien. Il tourne ici, sous vos yeux.</p>
+      <p><a class="lien-code" href="https://github.com/HaniSlimani/predator-prey-simulation" data-t="code-loups">Code de predator-prey-simulation</a></p>
     </div>
-
-    <!-- Baccalauréat -->
-    <div class="edu-list">
-      <div class="edu-item">
-        <div class="edu-year">2023</div>
-        <div>
-          <div class="edu-title">Baccalauréat Mathématiques</div>
-          <div class="edu-school">Lycée Chabane Amar · Béjaïa, Algérie</div>
-        </div>
-        <span class="edu-status distinction">Mention TB · 17,27</span>
+  </div>
+  <div class="ecran outil gauche" data-pose="pre-pres">
+    <div class="panneau" id="demo-loups">
+      <h3 data-t="loups-essai">Changez une règle, regardez qui survit</h3>
+      <label class="reglette" for="regle-mouton"><span data-t="regle-mouton">Moutons, temps entre deux naissances</span> <output id="valeur-mouton" for="regle-mouton">3 tours</output></label>
+      <input id="regle-mouton" type="range" min="1" max="5" step="1" value="3">
+      <label class="reglette" for="regle-loup"><span data-t="regle-loup">Loups, temps entre deux naissances</span> <output id="valeur-loup" for="regle-loup">8 tours</output></label>
+      <input id="regle-loup" type="range" min="2" max="12" step="1" value="8">
+      <label class="reglette" for="regle-faim"><span data-t="regle-faim">Loups, jeûne maximum</span> <output id="valeur-faim" for="regle-faim">3 tours</output></label>
+      <input id="regle-faim" type="range" min="1" max="8" step="1" value="3">
+      <canvas id="courbe-loups" class="courbe" role="img" aria-label="Évolution du nombre de loups et de moutons" data-t-aria="courbe-loups"></canvas>
+      <div class="barre-sql">
+        <button type="button" class="bouton plein" id="marche" data-t="pause">Pause</button>
+        <button type="button" class="bouton" id="semer" data-t="semer">Recommencer</button>
+        <span id="etat-loups"></span>
       </div>
+      <p class="note" data-t="loups-fait">Les règles sont celles de mon projet Python, où une quarantaine de graphes comparent les réglages.</p>
+    </div>
+  </div>
+  <div class="ecran outil droite" data-pose="cle" id="vigenere">
+    <div class="panneau" id="demo-vigenere">
+      <h3 data-t="vig-titre">Casser un code sans la clé</h3>
+      <p data-t="vig-texte">Le chiffre de Vigenère décale chaque lettre selon une clé qui se répète. La page chiffre votre texte, oublie la clé, puis la retrouve en comparant les lettres à celles du français.</p>
+      <label class="champ" for="cle"><span data-t="vig-cle">Clé secrète</span>
+        <input id="cle" type="text" value="MIAGE" maxlength="12" spellcheck="false" autocomplete="off">
+      </label>
+      <label class="champ" for="clair"><span data-t="vig-clair">Texte</span>
+        <textarea id="clair" rows="4" spellcheck="false"></textarea>
+      </label>
+      <p class="cryptogramme" id="cryptogramme"></p>
+      <p class="sous-titre" data-t="vig-longueurs">Ressemblance avec le français, pour chaque longueur de clé essayée</p>
+      <div class="longueurs" id="longueurs"></div>
+      <p class="conclusion" id="cle-trouvee" aria-live="polite"></p>
+      <p class="note" data-t="vig-fait">C'est la troisième version de mon programme Python, réécrite pour le navigateur. Elle déchiffre 94 des 100 textes de test.</p>
+      <p><a class="lien-code" href="https://github.com/HaniSlimani/vigenere-codebreaker" data-t="code-vigenere">Code de vigenere-codebreaker</a></p>
+    </div>
+  </div>
+  <div class="ecran page" data-pose="liste">
+    <div class="feuille">
+      <h3 data-t="titre-avant">Et aussi, en licence</h3>
+      <ul class="index" id="index"></ul>
     </div>
   </div>
 </section>
 
-<!-- CERTIFICATIONS -->
-<section class="section" id="certifications" style="padding-top:0">
-  <div class="container">
-    <div class="section-label">Certifications</div>
-    <h2 class="section-title">Certifications techniques</h2>
-    <p class="section-subtitle">Formations courtes et certifications professionnelles. Liste en cours d'enrichissement.</p>
-
-    <div class="certs-grid">
-      <div class="cert-card">
-        <div class="cert-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-3V5a4 4 0 0 0-8 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/></svg>
+<section class="acte" id="parcours" data-nom="Parcours" data-nom-en="Background">
+  <div class="ecran bas" data-pose="parcours">
+    <div class="texte centre">
+      <h2 data-t="titre-parcours">La prochaine étoile, c'est votre entreprise ?</h2>
+    </div>
+  </div>
+  <div class="ecran page" data-pose="etudes">
+    <div class="feuille">
+      <div class="frise" id="frise"></div>
+      <div class="colonnes">
+        <div class="rythme">
+          <h3 data-t="rythme-titre">Mon rythme en alternance</h3>
+          <div id="semaines"></div>
+          <p class="cle-rythme"><span class="case entreprise"></span> <span data-t="en-entreprise">en entreprise</span> <span class="case"></span> <span data-t="a-univ">à l'université</span></p>
         </div>
-        <div class="cert-year">2023</div>
-        <div class="cert-title">Développement WinDev</div>
-        <div class="cert-issuer">Formation certifiée · Alger, Algérie</div>
-      </div>
-
-      <div class="cert-card">
-        <div class="cert-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7v6c0 5 3.5 9 9 11 5.5-2 9-6 9-11V7l-9-5z"/><path d="M9 12l2 2 4-4"/></svg>
+        <div class="outils">
+          <h3 data-t="outils-titre">Les outils, projet par projet</h3>
+          <div class="defile"><table id="matrice"></table></div>
+          <p class="note" data-t="outils-note">Power BI et Power Query : j'apprends encore. En licence : Java, C et OCaml.</p>
         </div>
-        <div class="cert-year">2023</div>
-        <div class="cert-title">TCF — Français C1</div>
-        <div class="cert-issuer">Test de Connaissance du Français · France Éducation International</div>
       </div>
-
-      <div class="cert-card placeholder">
-        <div class="cert-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        </div>
-        <div class="cert-year">Bientôt</div>
-        <div class="cert-title">Prochaine certification</div>
-        <div class="cert-issuer">Data Science / DevOps en préparation</div>
-      </div>
+      <dl class="faits larges">
+        <div><dt data-t="f-langues">Langues</dt><dd data-t="langues">Français et arabe bilingue, anglais courant (C1), kabyle langue maternelle</dd></div>
+        <div><dt data-t="f-terrain">Sur le terrain</dt><dd data-t="terrain">Deux emplois pendant la licence : conseil et vente chez Nespresso, rayon et stocks chez Auchan</dd></div>
+        <div><dt data-t="f-engagement">Engagement</dt><dd data-t="engagement">Délégué du groupe 1 du M1 MIAGE</dd></div>
+        <div><dt data-t="f-bac">Baccalauréat</dt><dd data-t="bac">Mathématiques, mention Très bien (17,27 sur 20), Béjaïa, Algérie, 2023</dd></div>
+        <div><dt data-t="f-cote">À côté</dt><dd data-t="cote">Volley en équipe (j'ai été capitaine), musculation, natation, voyages</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<!-- LANGUAGES -->
-<section class="section" style="padding-top:0">
-  <div class="container">
-    <div class="section-label">Langues</div>
-    <h2 class="section-title">Quatre langues, quatre cultures</h2>
-
-    <div class="lang-grid" id="lang-grid">
-      <div class="lang-card"><div class="lang-name">Kabyle</div><div class="lang-level">Langue maternelle</div><div class="lang-bar"><div class="lang-bar-fill" data-level="100"></div></div></div>
-      <div class="lang-card"><div class="lang-name">Arabe</div><div class="lang-level">Courant · C1</div><div class="lang-bar"><div class="lang-bar-fill" data-level="92"></div></div></div>
-      <div class="lang-card"><div class="lang-name">Français</div><div class="lang-level">Courant · C1 (TCF)</div><div class="lang-bar"><div class="lang-bar-fill" data-level="90"></div></div></div>
-      <div class="lang-card"><div class="lang-name">Anglais</div><div class="lang-level">Courant · C1</div><div class="lang-bar"><div class="lang-bar-fill" data-level="88"></div></div></div>
+<section class="acte" id="contact" data-nom="Contact">
+  <div class="ecran aube" data-pose="aube">
+    <div class="texte centre">
+      <h2 data-t="titre-contact">Écrivez-moi</h2>
+      <p class="adresse"><a href="mailto:haniislimani@gmail.com">haniislimani@gmail.com</a></p>
+      <p class="actions">
+        <button type="button" class="bouton plein" id="copier" data-t="copier">Copier l'adresse</button>
+        <a class="bouton" href="https://www.linkedin.com/in/hani-slimani/">LinkedIn</a>
+        <a class="bouton" href="https://github.com/HaniSlimani">GitHub</a>
+      </p>
     </div>
   </div>
-</section>
-
-<!-- CONTACT -->
-<section class="contact" id="contact">
-  <div class="container">
-    <div class="contact-inner">
-      <div class="section-label" style="justify-content:center">Contact</div>
-      <h2 class="contact-title">Travaillons <span class="gradient-text">ensemble.</span></h2>
-      <p class="contact-desc">Disponible pour une alternance de <strong style="color:var(--white)">2 ans</strong> en <strong style="color:var(--white)">Data Science, Cybersécurité</strong> ou <strong style="color:var(--white)">DevOps</strong> à partir de septembre 2026.</p>
-      <div class="contact-links">
-        <a href="mailto:haniislimani@gmail.com" class="btn btn-primary">haniislimani@gmail.com <span class="btn-arrow">→</span></a>
-        <a href="https://linkedin.com/in/hani-slimani" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn</a>
-        <a href="https://github.com/HaniSlimani" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
-      </div>
-    </div>
-  </div>
+  <footer class="pied">
+    <p data-t="pied-donnees">Prix : demandes de valeurs foncières 2024 et 2025, DGFiP, Licence Ouverte. Contours des communes et grands axes : IGN. Rues de Paris : © les contributeurs d'<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, licence ODbL. Contours des pays : Natural Earth. Paiements : jeu « Credit Card Fraud Detection » de l'ULB, seules les notes du modèle sont publiées ici. Inflation : FMI.</p>
+    <p data-t="pied-films">Films : titres et années de TMDB. Ce site utilise les données de TMDB sans être approuvé ni certifié par TMDB. Modèle : all-MiniLM-L6-v2, licence Apache 2.0.</p>
+    <p data-t="pied-vie-privee">Ce site n'a ni cookie ni traceur. Il retient seulement votre langue, sur votre appareil.</p>
+    <p><a href="https://github.com/HaniSlimani/HaniSlimani.github.io" data-t="code-site">Code du site</a></p>
+  </footer>
 </section>
 
 </main>
 
-<footer>
-  <div class="footer-inner">
-    <div class="footer-left"><span class="nav-logo-dot"></span>Hani Slimani · 2026</div>
-    <div class="footer-right">Construit avec HTML, CSS · Hébergé sur GitHub Pages</div>
-  </div>
-</footer>
+<dialog class="bref" id="bref-boite" aria-labelledby="bref-titre">
+  <h2 id="bref-titre">Hani Slimani</h2>
+  <dl id="bref-lignes"></dl>
+  <p class="actions">
+    <a class="bouton plein" href="mailto:haniislimani@gmail.com" data-t="ecrire">M'écrire</a>
+    <button type="button" class="bouton" id="copier-fiche" data-t="copier-fiche">Copier ce résumé</button>
+    <button type="button" class="bouton" id="fermer-bref" data-t="fermer">Fermer</button>
+  </p>
+</dialog>
 
-<script>
-// Nav scroll state
-const nav = document.getElementById('nav');
-window.addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', window.scrollY > 20);
-});
+<dialog class="palette" id="palette" aria-label="Chercher dans le site" data-t-aria="palette">
+  <input id="saisie-palette" type="text" role="combobox" aria-expanded="true" aria-controls="liste-palette" autocomplete="off" spellcheck="false" placeholder="Un projet, un film, une commune, une action…" data-t-placeholder="saisie-palette">
+  <ul id="liste-palette" role="listbox"></ul>
+</dialog>
 
-// Orbs shift colors based on scroll
-const orbs = document.querySelectorAll('.orb');
-const colorSchemes = [
-  { blue: '#2d7fff', violet: '#7c3aed', pink: '#ec4899' },
-  { blue: '#06b6d4', violet: '#8b5cf6', pink: '#f472b6' },
-  { blue: '#3b82f6', violet: '#a855f7', pink: '#e879f9' },
-  { blue: '#0ea5e9', violet: '#6366f1', pink: '#ec4899' },
-];
+<div class="message" id="message" role="status"></div>
 
-function updateOrbColors() {
-  const scrollPercent = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
-  const progress = Math.min(1, Math.max(0, scrollPercent));
-  const segmentCount = colorSchemes.length - 1;
-  const segment = Math.min(segmentCount - 1, Math.floor(progress * segmentCount));
-  const localProgress = (progress * segmentCount) - segment;
-
-  const from = colorSchemes[segment];
-  const to = colorSchemes[segment + 1];
-
-  const lerp = (a, b, t) => {
-    const ca = parseInt(a.slice(1), 16);
-    const cb = parseInt(b.slice(1), 16);
-    const ar = (ca >> 16) & 0xff, ag = (ca >> 8) & 0xff, ab = ca & 0xff;
-    const br = (cb >> 16) & 0xff, bg = (cb >> 8) & 0xff, bb = cb & 0xff;
-    const r = Math.round(ar + (br - ar) * t);
-    const g = Math.round(ag + (bg - ag) * t);
-    const b2 = Math.round(ab + (bb - ab) * t);
-    return `rgb(${r},${g},${b2})`;
-  };
-
-  orbs[0].style.background = lerp(from.blue, to.blue, localProgress);
-  orbs[1].style.background = lerp(from.violet, to.violet, localProgress);
-  orbs[2].style.background = lerp(from.pink, to.pink, localProgress);
-  orbs[3].style.background = lerp(from.violet, to.violet, localProgress);
-}
-
-let ticking = false;
-window.addEventListener('scroll', () => {
-  if (!ticking) {
-    window.requestAnimationFrame(() => {
-      updateOrbColors();
-      ticking = false;
-    });
-    ticking = true;
-  }
-});
-updateOrbColors();
-
-// Animate language bars
-const langObserver = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      const bars = e.target.querySelectorAll('.lang-bar-fill');
-      bars.forEach((b, i) => {
-        setTimeout(() => { b.style.width = b.dataset.level + '%'; }, i * 120);
-      });
-      langObserver.disconnect();
-    }
-  });
-}, { threshold: 0.3 });
-
-const langGrid = document.getElementById('lang-grid');
-if (langGrid) langObserver.observe(langGrid);
-</script>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>
