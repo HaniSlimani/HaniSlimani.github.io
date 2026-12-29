@@ -1,3 +1,5 @@
+// © 2026 Hani Slimani. Tous droits réservés.
+
 // Le moteur : des points de lumière en WebGL2, sans bibliothèque.
 // Un point a une place dans la scène A et une dans la scène B ; la carte graphique le fait voyager.
 

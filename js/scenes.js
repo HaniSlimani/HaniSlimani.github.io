@@ -1,3 +1,5 @@
+// © 2026 Hani Slimani. Tous droits réservés.
+
 // Chaque scène dit où va chaque point, avec quelle couleur et quel comportement.
 
 import { cloche, hasard, melange } from "./maths.js";

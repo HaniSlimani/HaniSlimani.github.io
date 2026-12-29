@@ -1,3 +1,4 @@
+/* © 2026 Hani Slimani. Tous droits réservés. */
 /* Une seule nuit : le texte flotte devant la scène, les outils se posent sur un panneau sombre. */
 
 @font-face { font-family: "Hanken Grotesk"; src: url("vendor/hanken.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
@@ -361,6 +362,7 @@ summary { cursor: pointer; color: var(--gris); font-size: 15px; }
 .pied { background: rgba(6, 5, 7, 0.9); padding: 34px var(--marge) 44px; font-size: 14px; line-height: 1.55; color: #b0bccd; }
 .pied p { max-width: 74em; }
 .pied p + p { margin-top: 10px; }
+.pied .droits { color: #eef2f8; }
 
 /* ---------- boîtes */
 dialog { border: 0; color: var(--encre); background: #0a101c; border-top: 1px solid var(--or); padding: 0; }

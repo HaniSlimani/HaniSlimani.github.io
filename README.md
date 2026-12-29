@@ -88,6 +88,10 @@ npm pack world-atlas@2 && tar xzf world-atlas-*.tgz
 python construction/terre.py package/countries-50m.json donnees/terre.bin donnees/pays.json
 ```
 
+## Droits
+
+© 2026 Hani Slimani, tous droits réservés sur le code, le design et les textes de ce site (voir [LICENSE](LICENSE)). Les données, la police, le modèle et les bibliothèques gardent leur propre licence, ci-dessous.
+
 ## Sources et licences
 
 - Prix : [demandes de valeurs foncières](https://www.data.gouv.fr/fr/datasets/demandes-de-valeurs-foncieres-geolocalisees/) 2024 et 2025, DGFiP et Etalab, Licence Ouverte. Seulement des agrégats.

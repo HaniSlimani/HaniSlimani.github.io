@@ -1,3 +1,5 @@
+// © 2026 Hani Slimani. Tous droits réservés.
+
 // Les scènes de la fin : ce que je sais faire, mes langues, mon calendrier.
 
 import { cloche, hasard, melange } from "./maths.js";

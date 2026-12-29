@@ -229,6 +229,7 @@ const en = {
   "titre-contact": "Get in touch",
   "copier": "Copy the address",
   "copier-fiche": "Copy this summary",
+  "pied-droits": "© 2026 Hani Slimani. All rights reserved on the design, text and code of this site. The data, font, model and libraries keep their own licences.",
   "pied-films": "Films: titles and years from TMDB. This site uses TMDB data but is neither endorsed nor certified by TMDB. Model: all-MiniLM-L6-v2, Apache 2.0.",
   "pied-donnees": "Prices: French property sales records (DVF) 2024 and 2025, DGFiP, Licence Ouverte. Town boundaries and main roads: IGN. Paris streets: © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors, ODbL licence. Country outlines: Natural Earth. Payments: ULB's “Credit Card Fraud Detection” dataset, only the model's scores are published here. Inflation: IMF.",
   "pied-vie-privee": "This site has no cookies and no trackers. It only remembers your language, on your own device.",

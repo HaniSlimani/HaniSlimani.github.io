@@ -1,3 +1,5 @@
+// © 2026 Hani Slimani. Tous droits réservés.
+
 // Point d'entrée : la nuit d'abord, puis chaque outil séparément,
 // pour qu'une panne dans l'un n'empêche pas les autres de marcher.
 
